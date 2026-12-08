@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Site Description (change below content value in below line as per your site description) -->
+	<meta name="description" content="GYM Turbine - Home">
+	<!-- Site Keywords (change below content value in below line as per your site keyword ) -->
+	<meta name="keywords" content="">
+	<link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+	<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="32x32">
+	<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+	<!-- Page Title -->
+	<title>Evolution - JJ Renedo</title>
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="assets/plugins/bootstrap/bootstrap.min.css">
+	<!-- Style CSS -->
+	<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+	<!-- Preload Spinner -->
+	<div class="preloadSpinner"></div>
+	<!-- End Preload Spinner -->
+
+	<!-- Start Header -->
+	<header class="fixed-top home-header sticky">
+		<div class="container">
+			<nav class="navbar navbar-expand-lg navbar-light">
+				<div class="container-fluid p-0">
+					<a class="navbar-brand header_logo" href="index.html">
+						<img class="light-logo" src="../assets/logos/logo-speakers.png" alt="Business Coaching Consulting" loading="lazy">
+					</a>
+					<button class="navbar-toggler btn-light bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+					<div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+						<ul class="navbar-nav">
+							<!-- Navigation Link or Items -->
+							<li class="nav-item"> <a class="nav-link active text-white" aria-current="page" href="#coaches">Coaches</a> </li>
+							<li class="nav-item"> <a class="nav-link text-white" href="#schedule">Schedule</a> </li>
+							<li class="nav-item"> <a class="nav-link text-white" href="#testimonials">Testimonials</a> </li>
+							<li class="nav-item"> <a class="nav-link text-white" href="#questions">FAQ</a> </li>
+							<li class="nav-item"> <a class="nav-link text-white" href="https://juanrenedo.com/conferences/index.html">Regresar</a> </li>
+						</ul>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</header>
+	<!-- End Header -->
+
+	<!-- Main -->
+	<main>
+
+		<!-- Hero Section -->
+		<section id="banner" class="banner parallax">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-12 title text-center mx-auto">
+						<div class="mid">
+							<!-- Heading -->
+							<div class="mid">
+							<h3 class="mb-0">Del Saber al Escenario Millonario</h3>
+							<h2 class="mb-0 text-white">El mundo no paga por lo que sabés</h2>
+							<h1 class="mb-0 text-white">Paga por cómo lo presentás, y la <b>autoridad que proyectás</b></h1>
+						</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-12 col-md-9 mx-auto mt-4">
+						<div class="bottom-content">
+							<!-- Video -->
+							<video poster="assets/images/video-poster.jpg" controls loop autoplay muted>
+								<source src="assets/video/gym1.webm" type="video/webm">
+							</video>
+						</div>
+						<div class="main-button mt-4 text-center">
+							<!-- Button -->
+							<button data-href="javascript:void(0)" class="btn d-inline-flex flex-column align-items-center position-relative btn-red" data-bs-toggle="modal" data-bs-target="#consultaionModal">
+								<span class="btnmain text-uppercase fw-bold title text-white">HAGA CLICK PARA REGISTRARSE AHORA</span>
+								<span class="btnsub text-capitalize font-weight-regular sub-title text-white">Su información no será compartida</span>
+							</button>
+						</div>
+					</div>
+				</div>
+				<!-- Timer Area -->
+				<div class="row timer mt-5">
+					<div class="col-12 col-md-11 mx-auto details-section bg-white">
+						<div class="inner-container bottom-container timer-area">
+							<div class="d-flex flex-column flex-lg-row align-items-center justify-content-between">
+								<h4 class="text-red font-weight-extrabold mb-3 mb-lg-0 position-relative text-left">
+									<b>Time Remaining</b>
+								</h4>
+								<!-- Countdown Timer -->
+								<div id="counter" class="d-flex align-items-center flex-wrap">
+									<div class="item-single"> <span class="circle_inner mb-1 mb-lg-2 d-flex justify-content-center align-items-center days time" id="days">00</span>
+										<div class="period">Days</div>
+									</div>
+									<div class="item-single"> <span class="circle_inner mb-1 mb-lg-2 d-flex justify-content-center align-items-center hours time" id="hours">00</span>
+										<div class="period">Hours</div>
+									</div>
+									<div class="item-single"> <span class="circle_inner mb-1 mb-lg-2 d-flex justify-content-center align-items-center minutes time" id="minutes">00</span>
+										<div class="period">Minutes</div>
+									</div>
+									<div class="item-single"> <span class="circle_inner mb-1 mb-lg-2 d-flex justify-content-center align-items-center seconds time" id="seconds">00</span>
+										<div class="period">Seconds</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Hero Section -->
+		<!-- Coaches -->
+		<section id="coaches">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-10 col-lg-9 title text-center mx-auto">
+						<div class="section-head">
+							<!-- SubHeading -->
+							<h2>Transforma tu <b> saber </b>en una <b>Conferencia Millonaria</b></h2>
+							<h3 class="mt-4">Por qué los más preparados suelen ser los peor pagados… y cómo revertirlo</h3>
+							<figure><img src="assets/images/bdr1.webp" alt="border"></figure>
+							<ul class="mt-4">
+								<li><img src="assets/images/location.webp" alt="map"><b>Horario central Chicago, Dallas, Houston, USA</b></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="row text-center mt-5 coach">
+					<div class="col-md-4 ">
+						<div class="coaches-content">
+							<h4><b>1300</b></h4>
+							<h5>Ediciones</h5>
+							<p>De estas conferencias, talleres y mentorías para conferencistas y disertantes en 18 países, en varios idiomas.</p>
+						</div>
+					</div>
+					<div class="col-md-4 ">
+						<div class="coaches-content">
+							<h4><b>35</b></h4>
+							<h5>AÑOS FORMANDO</h5>
+							<p>Disertantes, expositores, docentes, coaches y futuros conferencistas desde bastidores hasta el aplauso de pie de auditorios.</p>
+						</div>
+					</div>
+					<div class="col-md-4 ">
+						<div class="coaches-content">
+							<h4><b>USD 52 M</b></h4>
+							<h5>De facturación </h5>
+							<p>De los seminarios y conferencias brindados por las empresas asociadas y por ponentes mentorizados desde 1990.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Coaches -->
+		<!-- About Us -->
+		<section id="about-us">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-11 title text-center mx-auto">
+						<div class="section-head">
+							<!-- SubHeading -->
+							<h2 class="text-white"><b>Un Método</b> y Protocolos para multiplicar <b> x10</b> honorarios ... <b>por hablar !!!</b></h2>
+							<p class="text-white">Si sabes mucho, enseñas y ganás poco, esto no es mala suerte, es falta de ciertos conocimientos clave y puntos ciegos en tu vida profesional financiera. <br>
+								Y no es tu culpa. Pero sí es tu responsabilidad cambiarlo.
+							</p>
+							<figure><img src="assets/images/ybdr.webp" alt="border"></figure>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-12 col-md-10 mx-auto mt-4 vid">
+						<div class="bottom-content">
+							<!-- Video -->
+							<video poster="assets/images/video-poster-2.jpg" controls loop autoplay muted>
+								<source src="assets/video/gym2.webm" type="video/webm">
+							</video>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col"> </div>
+				</div>
+			</div>
+		</section>
+		<!-- About Us -->
+		<!-- About Us Bottom -->
+		<section id="about-us-bottom">
+			<div class="container">
+				<div class="row text-center mt-5">
+					<div class="col-md-4">
+						<div class="custom_card">
+							<figure> <img src="assets/images/icon-1.webp" alt="icon"></figure>
+							<h5 class="mt-3">Agenda Llena (demanda predecible)</h5>
+							<p class="mt-3">Si tu agenda no está llena, no tenés un negocio: tenés esperanza. El conferencista profesional no “espera eventos”, los provoca. Agenda llena significa demanda constante, llamadas entrantes y meses vendidos antes de subir al escenario.</p>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="custom_card">
+							<figure> <img src="assets/images/icon-2.webp" alt="icon"></figure>
+							<h5 class="mt-3">Reconocimiento (Autoridad Real)</h5>
+							<p class="mt-3">El mercado no paga al mejor, paga al más visible. Ser reconocido no es fama: es posicionamiento estratégico. Cuando te ven como referente, dejás de competir por precio y empezás a ser elegido por autoridad, prestigio y confianza.</p>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="custom_card">
+							<figure> <img src="assets/images/icon-3.webp" alt="icon"> </figure>
+							<h5 class="mt-3">Honorarios Top (Dinero Real)</h5>
+							<p class="mt-3">Los speakers top no cobran más porque hablan mejor, cobran más porque entienden el negocio del escenario. Honorarios altos son el resultado de valor percibido, estructura y estrategia. El mercado paga caro a quien sabe ocupar el palco como empresario.</p>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col">
+						<div class="main-button mt-md-4 text-center">
+							<!-- Button -->
+							<button data-href="javascript:void(0)" class="btn d-inline-flex flex-column align-items-center position-relative btn-red mt-md-4" data-bs-toggle="modal" data-bs-target="#consultaionModal">
+								<span class="btnmain text-uppercase fw-bold title text-white">HAGA CLICK PARA REGISTRARSE AHORA</span>
+								<span class="btnsub text-capitalize font-weight-regular sub-title text-white">Su información no será compartida</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- About Us Bottom -->
+		<!-- Schedule-->
+		<section id="schedule">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-lg-6 mx-auto">
+						<div class="schedule-left">
+							<!-- SubHeading -->
+							<h2 class="text-left"><b>WEBINAR</b> ONLINE "TURBINAS DE VENTA PARA GIMNASIOS" <b>2024</b></h2> </div>
+					</div>
+					<div class="col-12 col-lg-6 mx-auto ">
+						<div class="schedule-right">
+							<h3 class="text-left">MIÉRCOLES - JUEVES, <br> ENERO 17 y 18, 2024</h3>
+							<p class="text-white">10:00 AM - 12:15 PM</p>
+							<p class="mb-0 text-white">Horario central Chicago, Dallas, Houston, USA</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Schedule-->
+		<!-- Testimonials Section -->
+		<section id="testimonials">
+			<div class="container">
+				<div class="row testimonials-head">
+					<div class="col-12 col-lg-6 mx-auto">
+						<!-- SubHeading -->
+						<h2>BIO CORTA – <b>J RENEDO</b></h2>
+						<p>J.Renedo es mentor de conferencistas y estratega de autoridad internacional. Transforma <b>expertos invisibles</b> en speakers requeridos, prestigiosos y altamente remunerados, ayudándolos a convertir conocimiento en reconocimiento, impacto y <b>libertad financiera</b></p>
+						<p>Con más de <b>2.000 conferencias</b> dictadas y más de 30 años de experiencia, ha compartido escenario y formación con referentes globales del pensamiento y los negocios.  </p>
+						
+					</div>
+					<div class="col-12 col-lg-6 mx-auto">
+						
+						<p>Es pionero del <b>marketing educativo en Iberoamérica</b> y uno de los capacitadores más cautivantes de España y América Latina.</p>
+						<p> Mentor de Conferencistas | Estratega de Autoridad | Arquitecto de Escenarios Rentables. Reconocido  como uno de los <b>capacitadores más cautivantes</b> e impactantes en los campos del marketing, la gestión y el desarrollo integral de conferencistas.</p>
+						<p>Es miembro activo de las principales <b>asociaciones internacionales de speakers</b>, y trabaja cotidianamente en programas de formación tanto para el público general como para líderes, empresarios, formadores y ejecutivos.</p>
+					</div>
+				</div>
+				<div class="row testimonials-bottom text-center mt-3">
+					<!-- Testimonials -->
+					<div class="col-md-4">
+						<figure> <img src="assets/images/image-1.webp" alt="profile" class="img-fluid"> </figure>
+						<!-- <h5>John Doe</h5> -->
+						<!-- <p>Senior Business Consultant</p> -->
+					</div>
+					<div class="col-md-4">
+						<figure> <img src="assets/images/image-2.webp" alt="profile" class="img-fluid"> </figure>
+						<!-- <h5>Jane Doe</h5> -->
+						<!-- <p>Business Consultant</p> -->
+					</div>
+					<div class="col-md-4">
+						<figure> <img src="assets/images/image-3.webp" alt="profile" class="img-fluid"> </figure>
+						<!-- <h5>John Doe</h5> -->
+						<!-- <p>Senior Business Consultant</p> -->
+					</div>
+					<div class="col-md-4 mt-3">
+						<figure> <img src="assets/images/image-4.webp" alt="profile" class="img-fluid"> </figure>
+						<!-- <h5>John Doe</h5> -->
+						<!-- <p>Business Consultant</p> -->
+					</div>
+					<div class="col-md-4 mt-3">
+						<figure> <img src="assets/images/image-5.webp" alt="profile" class="img-fluid"> </figure>
+						<!-- <h5>Jane Doe</h5> -->
+						<!-- <p>Senior Business Consultant</p> -->
+					</div>
+					<div class="col-md-4 mt-3">
+						<figure> <img src="assets/images/image-6.webp" alt="profile" class="img-fluid"> </figure>
+						<!-- <h5>Jane Doe</h5> -->
+						<!-- <p>Senior Business Consultant</p> -->
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Testimonials Section -->
+
+		<!-- Timings Section -->
+		<section id="timings">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 mx-auto">
+						<div class="section-head text-center">
+							<!-- SubHeading -->
+							<h2>Qué se obtendrá en <b> este Programa?</b></h2>
+							<h3 class="mt-4">En este programa de 2 jornadas, el cursante va a adquirir la habilidad de convertir conocimiento subvalorado en autoridad rentable. No son jornadas de motivación, ni de teoría ni de oratoria. Vamos a dar el paso a paso y los protocolos para obtener posicionamiento. Escenario. Dinero.  Entenderás  cómo funciona el juego real de la ¡riqueza con conferencias!".</h3>
+							<figure><img src="assets/images/bdr1.webp" alt="border" class="rounded-circle"></figure>
+						</div>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-6 mx-auto d-flex justify-content-end">
+						<div class="tab tab-a">
+							<button class="tablinks active" data-id="tab1">Primera Jornada</button>
+						</div>
+					</div>
+					<div class="col-6 mx-auto d-flex justify-content-start">
+						<div class="tab tab-b ">
+							<button class="tablinks" data-id="tab2">Segunda Jornada</button>
+						</div>
+					</div>
+				</div>
+				<div class="row flex-column flex-md-row mt-5">
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/merito.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Mérito Roto</h5>
+							<p>La gran mentira académica</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+						<!-- <h5>10:00 AM 10:15 AM</h5> -->
+						<h4>El error fundacional</h4>
+						<p>Por qué saber más no garantiza ingresos y cómo el mercado realmente decide a quién pagar.</p>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/evolution-1.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Talento Invisible</h5>
+							<p>Excelencia que no se ve</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+						<!-- <h5>10:15 AM 10:30 AM</h5> -->
+						<h4>El problema real</h4>
+						<p>Cómo expertos brillantes permanecen ocultos mientras perfiles mediocres dominan escenarios y medios.</p>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/valor.jpg" alt="" class="rounded-circle"> </figure>
+						<div>
+							<h5>Valor Percibido</h5>
+							<p>No vale lo que sabés</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+						<!-- <h5>10:30 AM 10:45 AM</h5> -->
+						<h4>La regla del mercado</h4>
+						<p>El dinero sigue percepción, posicionamiento y narrativa, no títulos ni esfuerzo acumulado.</p>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/escenario.jpg" alt="" class="rounded-circle"> </figure>
+						<div>
+							<h5>Escenario Premium</h5>
+							<p>Donde el dinero sucede</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+						<h4>El punto de quiebre</h4>
+						<p>Por qué una hora en palco puede valer más que meses de trabajo tradicional.</p>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/mentalidad.jpg" alt="" class="rounded-circle"> </figure>
+						<div>
+							<h5>Mentalidad Speaker</h5>
+							<p>Pensar en siete cifras</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+						<!-- <h5>11:00 AM 11:15 AM</h5> -->
+						<h4>El cambio interno</h4>
+						<p>Cómo piensan, deciden y actúan los conferencistas que cobran honorarios altos.</p>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/autoridad.jpg" alt="" class="rounded-circle"> </figure>
+						<div>
+							<h5>Autoridad Diseñada</h5>
+							<p>No es improvisación</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+					
+						<h4>La construcción estratégica</h4>
+						<p>La autoridad se crea con método, no con ego ni esperando reconocimiento externo.</p>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/mensaje.jpg" alt="" class="rounded-circle"> </figure>
+						<div>
+							<h5>Mensaje Rentable</h5>
+							<p>Ideas que pagan.</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+						<h4>Del contenido al impacto.</h4>
+						<p>Cómo convertir conocimiento complejo en mensajes claros, deseables y comercializables.</p>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/narrativa.jpg" alt="" class="rounded-circle"> </figure>
+						<div>
+							<h5>Narrativa Poderosa</h5>
+							<p>La historia vende</p>
+						</div>
+					</div>
+					<div class="tabtarget tab1 col-12 col-md-6 rtiming">
+						
+						<h4>El arma secreta</h4>
+						<p>Por qué quien domina storytelling domina escenarios, audiencias y contratos.</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/producto.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Producto Personal</h5>
+							<p>Vos sos la oferta</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<h4>Definición clave</h4>
+						<p>Cómo empaquetarte como solución premium y dejar de vender horas o currículum.</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/marca.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Marca Visible</h5>
+							<p>Que te elijan.</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<!-- <h5>10:15 AM 10:30 AM</h5> -->
+						<h4>Posicionamiento real</h4>
+						<p>Qué hacer para que organizadores, empresas y medios te busquen a vos.</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/agenda.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Agenda Llena</h5>
+							<p>Demanda constante</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<!-- <h5>10:30 AM 10:45 AM</h5> -->
+						<h4>El sistema oculto.</h4>
+						<p>Cómo generar flujo permanente de oportunidades sin perseguir eventos.</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/honorarios.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Honorarios Altos</h5>
+							<p>Cobrar sin culpa.</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<!-- <h5>10:45 AM 11:00 AM</h5> -->
+						<h4>Reprogramación financiera.</h4>
+						<p>Eliminar bloqueos emocionales y aprender a pedir —y recibir— cifras grandes..</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/prueba-social.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Prueba Social</h5>
+							<p>Confianza inmediata.</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<!-- <h5>11:00 AM 11:15 AM</h5> -->
+						<h4>El acelerador</h4>
+						<p>Cómo usar libros, medios y referencias para cerrar contratos más rápido.</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/efecto.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Efecto Medios</h5>
+							<p>Amplificación exponencial.</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<!-- <h5>11:15 AM 11:30 AM</h5> -->
+						<h4>Salir del nicho.</h4>
+						<p>Cómo pasar del escenario a entrevistas, prensa y visibilidad masiva.</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/expansion.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Expansión Global</h5>
+							<p>El mundo como mercado</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<!-- <h5>11:45 AM 12:00 PM</h5> -->
+						<h4>Pensamiento internacional</h4>
+						<p>Cómo llevar tu mensaje a otros países, idiomas y ligas mayores.</p>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 ltiming">
+						<figure> <img src="assets/images/jornadas/grandes.jpg" alt="border" class="rounded-circle"> </figure>
+						<div>
+							<h5>Nueva Identidad</h5>
+							<p>No hay retorno</p>
+						</div>
+					</div>
+					<div class="tabtarget tab2 d-none col-12 col-md-6 rtiming">
+						<!-- <h5>12:10 PM 12:30 PM</h5> -->
+						<h4>El antes y después</h4>
+						<p>El momento en que dejás de ser experto invisible y jugás en grandes ligas.</p>
+					</div>
+				</div>
+				<div class="main-button mt-0 mt-md-4 text-center">
+					<!-- Button -->
+					<button data-href="javascript:void(0)" class="btn d-inline-flex flex-column align-items-center position-relative btn-red mt-md-4" data-bs-toggle="modal" data-bs-target="#consultaionModal">
+						<span class="btnmain text-uppercase fw-bold title text-white">HAGA CLICK PARA REGISTRARSE AHORA</span>
+						<span class="btnsub text-capitalize font-weight-regular sub-title text-white">Su información no será compartida</span>
+					</button>
+				</div>
+			</div>
+		</section>
+		<!-- End Timings Section -->
+
+		<!-- Reviews Section -->
+		<section id="reviews">
+			<div class="container">
+				<div class="row mb-4">
+					<div class="col-12 col-md-11 mx-auto">
+						<div class="section-head text-center">
+							<!-- SubHeading -->
+							<h2>Estos son algunos testimonios de quienes<b> participaron</b></h2>
+							<h3 class="mt-4">Miles de participantes han impulsado el éxito de su gimnasio tras aplicar las estrategias y conocimientos impartidos en esta capacitación.</h3>
+							<figure><img src="assets/images/bdr1.webp" alt="border"></figure>
+						</div>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-12 col-lg-6 mx-auto review-content mb-4">
+						<p>"Genuino y claro, el éxito en el escenario no se imprime en afiches. "</p>
+						<div class="review-bottom">
+							<figure><img src="assets/images/stars.webp" alt="stars"></figure>
+							<h5 class="mt-2"> Dr. Flavio Gikovate </h5>
+						</div>
+					</div>
+					<div class="col-12 col-lg-6 mx-auto review-content mb-4">
+						<p>"Me voy totalmente satisfecha y con expectativas superadas"</p>
+						<div class="review-bottom">
+							<figure><img src="assets/images/stars.webp" alt="stars"></figure>
+							<h5 class="mt-2">Marilú Sansores</h5>
+						</div>
+					</div>
+					<div class="col-12 col-lg-6 mb-4 mb-md-0 mx-auto review-content">
+						<p>"Excelente grupo y excelentes ponentes, donde nos ayudan a reforzar los conocimientos y tomar herramientas nuevas."</p>
+						<div class="review-bottom">
+							<figure><img src="assets/images/stars.webp" alt="stars"></figure>
+							<h5 class="mt-2">Alan Millan</h5>
+						</div>
+					</div>
+					<div class="col-12 col-lg-6 mx-auto review-content">
+						<p>"Una gran cantidad de información y consejos que me llevo, satisfecha 100%."</p>
+						<div class="review-bottom">
+							<figure><img src="assets/images/stars.webp" alt="stars"></figure>
+							<h5 class="mt-2">Guadalupe Díaz</h5>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Reviews -->
+
+		<!-- Host Section -->
+		<section id="host">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-lg-6 mx-auto lhost">
+						<figure> <img class="d-none d-md-block" src="assets/images/jota-mentor.png" alt="host-logo"> </figure>
+						<figure> <img class="d-block d-md-none mx-auto" src="assets/images/jota-mentor-mobil.png" alt="host-logo"> </figure>
+					</div>
+					<div class="col-12 col-lg-6 mx-auto rhost">
+						<!-- SubHeading -->
+						<h2 class="text-white text-center">Juan Renedo</h2>
+						<h5 class="text-center">Mentor de Oradores | Formador de Conferencistas Rentables | Estratega de Carrera en Escenarios</h5> 
+						<p class="text-white">Desde 1995, Juan Renedo forma, entrena y mentoriza oradores, conferencistas y expositores profesionales, ayudándolos a transformar conocimiento en autoridad, posicionamiento y resultados económicos reales.</p>
+						<p class="text-white">Su especialidad es acelerar carreras en el mercado de conferencias mediante estrategias de comunicación, venta desde el escenario y monetización del expertise, tanto en entornos presenciales como digitales.</p>
+						<ul class="text-white pb-0">
+							<li class="mb-4"> Su trabajo se centra en convertir <b>expertos invisibles</b> en <b>speakers contratados</b>, bien remunerados y con agenda llena.</li>
+							<li class="mb-4">Se formó y diplomó en programas de negocios y comunicación en <b>University of California, Berkeley, y The George Washington University,</b> integrando estas bases académicas con una visión práctica, comercial y orientada a resultados.</li>
+							<li class="mb-4">A lo largo de su trayectoria ha contribuido al incremento de ventas, rentabilidad y prestigio profesional de cientos de conferencistas y empresas de eventos, y ha dictado más de <b>1.600 conferencias</b> en distintos países, publicado <b>12 libros</b>, y recibido premios, entrevistas y reconocimientos internacionales por su impacto en el desarrollo de carreras desde el escenario.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Ends Host Section -->
+
+		<!-- Start FAQ Section -->
+		<section class="faq-section section-alt-spacer" id="questions">
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-md-11 mx-auto">
+						<div class="section-head text-center">
+							<!-- SubHeading -->
+							<h2>Preguntas<b> Frecuentes</b></h2>
+							<figure><img src="assets/images/bdr1.webp" alt="border"></figure>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-12">
+						<!-- Accordions -->
+						<div class="accordion">
+							<div class="accordion-section"> <a class="accordion-section-title active " href="#accordion-1"> ¿Para quién es este evento?</a>
+								<div id="accordion-1" class="accordion-section-content open" style="display: block;">
+									<p>Este seminario es para vos si eres profesor universitario y tu sueldo no refleja tu valor, eres consultor o experto técnico y el mercado te ignora, eres investigador o formador y nadie te llama a conferencias, tenés décadas de experiencia pero cero visibilidad, sentís que sabés más que muchos famosos… pero ganas menos.</p>
+								</div>
+							</div>
+							<div class="accordion-section"> <a class="accordion-section-title " href="#accordion-2">¿Cómo es el Formato del evento?</a>
+								<div id="accordion-2" class="accordion-section-content">
+									<p>Es un evento online, en vivo de dos jornadas, un entrenamiento profundo, sin relleno, con un enfoque 100% práctico y estratégico, esto no es una charla inspiracional, es una intervención estratégica.</p>
+								</div>
+							</div>
+							<div class="accordion-section"> <a class="accordion-section-title " href="#accordion-3">¿Qué  vas a lograr?</a>
+								<div id="accordion-3" class="accordion-section-content">
+									<p>Pasar de experto invisible a referente rentable. Dejar de “explicar bien” para cobrar bien, transformar tu saber en una conferencia que vende, entender por qué el escenario paga más que el aula, la consultoría o el CV.</p>
+								</div>
+							</div>
+							<div class="accordion-section"> <a class="accordion-section-title " href="#accordion-4">¿Qué pasa si NO participas?</a>
+								<div id="accordion-4" class="accordion-section-content">
+									<p>Seguirás igual: un experto invisible, con un conocimiento valioso que nadie compra a su precio real. Perderás la oportunidad de transformar tu carrera y multiplicar tus ingresos. Este evento es el punto de inflexión. La pregunta es: ¿vas a seguir postergando tu visibilidad y tu rentabilidad?</p>
+								</div>
+							</div>
+							<!-- <div class="accordion-section"> <a class="accordion-section-title " href="#accordion-5">¿Qué hacer el día del curso?</a>
+								<div id="accordion-5" class="accordion-section-content">
+									<p>Revisar los medios de conexión como la Internet de banda ancha, ver que su internet no tenga restricciones, disponer de parlantes o auriculares y conectarse 30 minutos antes del inicio del seminario con el link y claves que usted recibió al registrarse. No olvidar de ver el video instruccional, imprimir sus materiales y luego solamente disfrutar el curso de acuerdo a las indicaciones al inicio del mismo.</p>
+								</div>
+							</div>
+							<div class="accordion-section"> <a class="accordion-section-title " href="#accordion-6">¿Qué importancia tiene este curso free?</a>
+								<div id="accordion-6" class="accordion-section-content">
+									<p>Este curso permitirá sacarse de la cabeza prejuicios y desconfianza propia de cualquier persona que no se ha dado la oportunidad de escuchar en forma detenida, completa y clara como hacen sus competidores más exitosos para tener esos resultados envidiables en ventas y rentabilidad. En el curso verá los principios para generar rentabilidad extrema en este tipo de empresa así como también habilidades de dirección y administración de marketing aceptados en general, relacionados con estrategias, políticas de desarrollo, servicio, el área técnica y operacional.</p>
+									<p>No pierda esta Oportunidad única de credenciarse, capacitarse y capacitar a toda su Empresa. Reserve hoy mismo lugar para Ud. o su personal clave!!!!</p>
+								</div>
+							</div>
+							<div class="accordion-section"> <a class="accordion-section-title " href="#accordion-7">¿Pueden dar el curso para nuestro gym?</a>
+								<div id="accordion-7" class="accordion-section-content">
+									<p>¿Quieres capacitar a tu equipo de trabajo con cursos de calidad, adaptados a las necesidades y objetivos de tu empresa? ¿Buscas una solución flexible, eficiente y personalizada para el desarrollo de las competencias y habilidades de tus colaboradores? Entonces, la opción es el "in company" que son cursos que impartimos en las instalaciones de tu empresa, o en el lugar que tú elijas, con el contenido, la duración, el horario y el formato que más te convengan. Los cursos in company se ajustan a tu realidad, a tu coyuntura, a tu cultura y a tu presupuesto. Los cursos in company te permiten ahorrar tiempo y dinero, al evitar los desplazamientos y optimizar los recursos. Los cursos in company te garantizan una atención personalizada, un seguimiento continuo y una evaluación de resultados.</p>
+								</div>
+							</div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End FAQ Section -->
+
+		<div id="whatsapp">
+            <a href="https://wa.me/5511914285660?text=Hola,%20quiero%20saber%20más%20información%20acerca%20de%20sus%20conferencias%20y/o%20entrenamientos." target="_blank">
+                <img src="./assets/images/WhatsApp.webp" alt="Logo de whatsapp">
+            </a>
+        </div>
+
+		<!-- Pop up section -->
+		<div class="modal fade consultaionModal" id="consultaionModal" tabindex="-1" aria-labelledby="consultaionModal" aria-hidden="true">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<div class="form-status"></div>
+						<div class="progress">
+							<div class="progress-bar progress-bar-striped bg-secondary progress-bar-animated" role="progressbar" style="width: 60%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">50% Completo</div>
+						</div>
+						<P class="mt-2 text-center text-secondary text-center">¡Casi llegamos! Complete este formulario y haga clic en el botón a continuación para obtener acceso instantáneo.</P>
+						<hr>
+						<div class="section-title mb-4">
+							<h2 class="text-center">Para reservar su lugar en Turbinas, ingrese sus datos a continuación...  <span class="text-info">¡Es 100% GRATIS!</span>
+							</h2>
+						</div>
+						<!-- Consultantion Form -->
+						<form id="free-consultation-form" name="free-consultation-form" method="post" action="#" novalidate>
+							<div class="form-group">
+								<input type="text" class="form-control" name="f_name" id="f_name" placeholder="Nombre y apellido" required>
+							</div>
+
+							<div class="row">
+								<div class="form-group col-4">
+									<input type="tel" class="form-control" name="countryCode" id="countryCode" placeholder="Cód. país" required>
+								</div>
+								<div class="form-group col-8">
+									<input type="tel" class="form-control" name="phone" id="phone" placeholder="Teléfono" required>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<input type="email" class="form-control" name="email" id="email" placeholder="Correo electrónico" required>
+							</div>
+							<div class="modal-footer">
+								<div class="main-button text-center">
+									<button type="submit" class="reg-btn btn text-white d-inline-flex flex-column justify-content-center mt-3 align-items-center">
+										<span class="btnmain text-uppercase text-center text-white">SÍ! RESERVAR MI LUGAR</span>
+										<span class="btnsub text-center text-white">Su información no será compartida</span>
+									</button>
+								</div>
+								<P class="text-center mt-2">NOTA: ESTE formulario recopila información que usaremos para enviarle actualizaciones sobre Turbinas y ofertas especiales. Odiamos el SPAM y prometemos mantener segura su dirección de correo electrónico.</P>
+							</div>
+						</form>
+						<!-- End Consultantion Form -->
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Pop up section -->
+
+	</main>
+	<!-- Main -->
+
+	<!-- Start Footer -->
+	<footer>
+		<div class="container">
+			<div class="row">
+				<div class="col-12 col-md-11 mx-auto text-center">
+					<div class="logo mx-auto mb-4">
+						<a href="index.html" class="footer_logo d-inline-block">
+							<!-- Footer Logo -->
+							<img src="../assets/logos/logo-speakers.png" alt="Footer Logo Business Coaching Consulting">
+						</a>
+					</div>
+					<div class="footer_content">
+						<div class="dummy_content ">
+							<!-- Footer Paragraph -->
+							<p>Los resultados indicados en esta página no son replicables por cualquier persona en forma universal. Tengo la ventaja de tener años de experiencia en esta materia. Tus resultados variarán y dependerán de muchos factores como tus antecedentes, experiencia, esfuerzo, foco, producto o incluso ética. En mi experiencia todo logro o proyecto conlleva un riesgo, así como un esfuerzo y una acción constante. Si no estás dispuesto a aceptar esto puede que esta formación no sea para ti. Gracias por tu interés y comprensión Al final de esta capacitación inicial sin costo haré una oferta para las personas que quieran tener acceso a un programa completo que les ayudará a implementar y profundizar aún más en la materia. Esto es completamente opcional. Esta formación inicial sin costo consta de 4 videos en directo y si no quieres el programa completo puedes irte sin comprar nada en cualquier momento. La capacitación inicial sin costo no te compromete a nada y podrás implementar lo que aprendas de inmediato por tu cuenta.</p>
+						</div>
+						<ul class="list-inline">
+							<!-- Privacy Policy and Terms Conditions -->
+							<li><a href="privacy-policy.html" target="_blank">Privacy Policy</a></li>
+							<li><a href="terms-and-conditions.html" target="_blank">Terms & Conditions</a></li>
+						</ul>
+						<!-- Copyright Text -->
+						<p class="bottom">© Copyright <span id="copy_rightYears"></span> DIGITAL HACHE LLC Houston, Texas</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!-- End Footer -->
+
+	<!-- Back To Top -->
+	<div class="backtotop"></div>
+	<!-- End Back To Top -->
+
+	<!-- JQuery JS -->
+	<script src="assets/plugins/jquery/jquery.min.js"></script>
+	<!-- Bootstrap JS -->
+	<script src="assets/plugins/bootstrap/bootstrap.min.js"></script>
+	<!-- Jquery Validation Library -->
+	<script src="assets/plugins/validate/validate.min.js"></script>
+	<!-- Counter Library js -->
+	<script src="assets/plugins/countdown/countdown.min.js"></script>
+	<!-- Customize the countdown Timer Js -->
+	<script src="assets/plugins/countdown/countdown_timer.js"></script>
+	<!-- Custom js -->
+	<script src="assets/js/custom.js"></script>
+
+</body>
+
+</html>

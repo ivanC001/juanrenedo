@@ -1,0 +1,20 @@
+# WordPress aparte: vive solo en el servidor, no se versiona aquí
+richspeakers/
+
+# Credenciales reales (usar config/credenciales.example.php como plantilla)
+config/credenciales.php
+
+# Respaldos y archivos temporales locales
+tmp/
+
+# Logs de formularios (pueden contener datos de clientes)
+log.txt
+*.log
+
+# Archivos del sistema / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.claude/

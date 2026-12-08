@@ -1,0 +1,1033 @@
+/* ==========================================================================
+   JUAN RENEDO · SPEAKERS MENTOR — "Del escenario, al éxito."
+   Hoja de estilos según el Manual de Marca (sistema de identidad visual)
+
+   COLOR (pág. 7–8)
+   - Principal:  Mostaza      #CD9E3E  → protagonismo y acentos
+   - Secundario: Verde inglés #004225  → profundidad / estructura
+   - Secundario: Crema        #EDE5D9  → fondos editoriales
+   - Secundario: Azul marino  #1B253A  → autoridad / estructura
+   - Texto azul marino sobre mostaza y crema; blanco o crema sobre fondos
+     oscuros. Nunca blanco sobre mostaza en textos pequeños.
+
+   TIPOGRAFÍA (pág. 9)
+   - Títulos: Bebas Kai (sustituta web mientras no haya archivo: Bebas Neue)
+   - Subtítulos, datos y llamadas a la acción: Creato Display negrita
+   - Párrafos: Creato Display regular / ligera
+     (sustituta web mientras no haya archivo: Inter)
+   Si se instalan Bebas Kai / Creato Display, el navegador las usa primero.
+
+   LOGOTIPO (pág. 4–6)
+   - Versión oficial centrada, sin deformar ni recolorear, sobre soporte
+     claro y uniforme, mínimo 280 px de ancho y margen libre del 5 %.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap");
+
+:root {
+  --mostaza: #CD9E3E;
+  --verde: #004225;
+  --crema: #EDE5D9;
+  --navy: #1B253A;
+  --blanco: #FFFFFF;
+  --crema-claro: #F6F1EA;
+  --soporte-logo: #F3F3F5;
+  --texto: #1B253A;
+  --texto-suave: #4A5366;
+
+  --font-title: "Bebas Kai", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-text: "Creato Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --contenedor: 1140px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --seccion: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--blanco);
+  color: var(--texto);
+  font: 400 1.0625rem/1.7 var(--font-text);
+  overflow-x: hidden;
+}
+
+img, video, iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mostaza);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Estructura
+   ========================================================================== */
+.contenedor {
+  width: 100%;
+  max-width: var(--contenedor);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.seccion {
+  padding-block: var(--seccion);
+}
+
+.fondo-blanco { background: var(--blanco); color: var(--texto); }
+.fondo-crema { background: var(--crema); color: var(--texto); }
+.fondo-mostaza { background: var(--mostaza); color: var(--navy); }
+.fondo-verde { background: var(--verde); color: var(--crema); }
+.fondo-navy { background: var(--navy); color: var(--crema); }
+
+/* ==========================================================================
+   Tipografía
+   ========================================================================== */
+/* Bebas es una tipografía solo de mayúsculas: se fuerza la mayúscula para que
+   la jerarquía se mantenga aunque la fuente tarde en cargar */
+.titulo-xl,
+.titulo-seccion,
+.titulo-banda,
+.cita,
+.portal h3,
+.formulario h2 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.titulo-xl {
+  font-size: clamp(3.2rem, 9vw, 6.4rem);
+  line-height: 0.92;
+}
+
+.titulo-seccion {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  line-height: 0.95;
+  margin-bottom: 1.25rem;
+}
+
+.titulo-banda {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 0.95;
+}
+
+.fondo-verde .titulo-seccion,
+.fondo-navy .titulo-seccion,
+.fondo-verde .titulo-banda,
+.fondo-navy .titulo-banda {
+  color: var(--blanco);
+}
+
+/* Antetítulo: barra mostaza + etiqueta (como en el manual) */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+  font: 700 0.78rem/1.3 var(--font-text);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 48px;
+  height: 5px;
+  background: var(--mostaza);
+}
+.fondo-verde .eyebrow,
+.fondo-navy .eyebrow { color: var(--mostaza); }
+.fondo-mostaza .eyebrow { color: var(--navy); }
+.fondo-mostaza .eyebrow::before { background: var(--navy); }
+.eyebrow.centro { justify-content: center; }
+
+.lead {
+  font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.texto p + p,
+.texto ul + p,
+.texto p + .botones {
+  margin-top: 1.1em;
+}
+.texto p {
+  max-width: 68ch;
+}
+.texto strong {
+  font-weight: 700;
+}
+
+.dato {
+  font-weight: 700;
+}
+
+.mt { margin-top: 2rem; }
+.texto-centro { text-align: center; }
+.lead.centro {
+  max-width: 34em;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Botones (Creato Display negrita para llamadas a la acción)
+   ========================================================================== */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+.botones.centro {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.95rem 1.75rem;
+  border: 2px solid transparent;
+  font: 700 0.85rem/1 var(--font-text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-mostaza {
+  background: var(--mostaza);
+  border-color: var(--mostaza);
+  color: var(--navy);
+}
+.btn-mostaza:hover {
+  background: var(--crema);
+  border-color: var(--crema);
+}
+.fondo-crema .btn-mostaza:hover,
+.fondo-blanco .btn-mostaza:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--blanco);
+}
+.btn-navy {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--blanco);
+}
+.btn-navy:hover {
+  background: var(--verde);
+  border-color: var(--verde);
+}
+.btn-linea {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+.btn-linea:hover {
+  background: var(--navy);
+  color: var(--blanco);
+}
+.btn-linea-clara {
+  border-color: rgba(237, 229, 217, 0.6);
+  color: var(--crema);
+}
+.btn-linea-clara:hover {
+  border-color: var(--mostaza);
+  color: var(--mostaza);
+}
+
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font: 700 0.85rem/1.2 var(--font-text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  border-bottom: 2px solid var(--mostaza);
+  padding-bottom: 0.3rem;
+}
+.enlace-flecha::after {
+  content: "→";
+  transition: transform 0.2s ease;
+}
+.enlace-flecha:hover::after {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Marcos con esquinas abiertas (inspirados en el marco del logotipo;
+   nunca sustituyen al identificador)
+   ========================================================================== */
+.marco {
+  position: relative;
+  --marco-color: var(--mostaza);
+  --marco-largo: 46px;
+  --marco-grosor: 3px;
+  --marco-sep: 14px;
+}
+.marco::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--marco-sep) * -1);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--marco-color), var(--marco-color)) top left / var(--marco-largo) var(--marco-grosor),
+    linear-gradient(var(--marco-color), var(--marco-color)) top left / var(--marco-grosor) var(--marco-largo),
+    linear-gradient(var(--marco-color), var(--marco-color)) top right / var(--marco-largo) var(--marco-grosor),
+    linear-gradient(var(--marco-color), var(--marco-color)) top right / var(--marco-grosor) var(--marco-largo),
+    linear-gradient(var(--marco-color), var(--marco-color)) bottom left / var(--marco-largo) var(--marco-grosor),
+    linear-gradient(var(--marco-color), var(--marco-color)) bottom left / var(--marco-grosor) var(--marco-largo),
+    linear-gradient(var(--marco-color), var(--marco-color)) bottom right / var(--marco-largo) var(--marco-grosor),
+    linear-gradient(var(--marco-color), var(--marco-color)) bottom right / var(--marco-grosor) var(--marco-largo);
+  background-repeat: no-repeat;
+}
+.marco-interior::after {
+  inset: 0;
+}
+.fondo-mostaza .marco {
+  --marco-color: var(--navy);
+}
+@media (max-width: 600px) {
+  .marco {
+    --marco-largo: 32px;
+    --marco-sep: 9px;
+  }
+}
+
+/* Fotografías */
+.foto {
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+}
+.foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* ==========================================================================
+   CABECERA — el logotipo va sobre soporte claro y uniforme
+   ========================================================================== */
+.cabecera {
+  background: var(--soporte-logo);
+}
+.cabecera-barra {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-items: center;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 10px var(--gutter);
+}
+.cabecera .logo {
+  display: block;
+}
+.cabecera .logo img {
+  /* el archivo ya incluye el margen de seguridad del 5 % */
+  width: 310px;
+  height: auto;
+}
+.cabecera .redes,
+.cabecera .suscribir {
+  display: none;
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  background: var(--navy);
+  color: var(--crema);
+  font: 700 0.85rem/1 var(--font-text);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.menu-button .barras {
+  display: grid;
+  gap: 5px;
+}
+.menu-button .barras span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--mostaza);
+}
+
+.cabecera nav {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--navy);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.cabecera nav.menu-opened {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s ease;
+}
+.cabecera nav a {
+  padding: 1rem 1.5rem;
+  color: var(--crema);
+  font: 700 0.95rem/1 var(--font-text);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+.cabecera nav a:hover,
+.cabecera nav a.active {
+  color: var(--mostaza);
+}
+.cabecera nav .cerrar-menu {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--mostaza);
+  background: transparent;
+  color: var(--crema);
+  font: 400 1.6rem/1 var(--font-text);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .cabecera-barra {
+    grid-template-columns: 1fr auto 1fr;
+    padding: 14px var(--gutter);
+  }
+  .cabecera .redes {
+    display: flex;
+    justify-self: start;
+  }
+  .cabecera .suscribir {
+    display: inline-flex;
+    justify-self: end;
+  }
+  .cabecera .logo img {
+    width: 320px;
+  }
+  .menu-button {
+    display: none;
+  }
+  .cabecera nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0;
+    transform: none;
+    visibility: visible;
+    transition: none;
+    border-top: 4px solid var(--mostaza);
+  }
+  .cabecera nav a {
+    position: relative;
+    padding: 1.15rem 1.4rem;
+    font-size: 0.82rem;
+  }
+  .cabecera nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 1.4rem;
+    right: 1.6rem;
+    bottom: 0.7rem;
+    height: 2px;
+    background: var(--mostaza);
+  }
+  .cabecera nav .cerrar-menu {
+    display: none;
+  }
+}
+
+/* Íconos de redes */
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.iconRed {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--navy);
+  transition: background-color 0.2s ease;
+}
+.iconRed svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--mostaza);
+  transition: fill 0.2s ease;
+}
+a:hover > .iconRed {
+  background: var(--mostaza);
+}
+a:hover > .iconRed svg {
+  fill: var(--navy);
+}
+
+/* ==========================================================================
+   HERO (mostaza = color principal)
+   ========================================================================== */
+.hero {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.5rem);
+  align-items: center;
+}
+.hero .titulo-xl {
+  color: var(--navy);
+}
+.hero .lead {
+  margin-top: 1.5rem;
+  max-width: 34em;
+}
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .hero .foto {
+    margin-right: 14px;
+  }
+}
+
+/* Hero con recorte (About) */
+.hero-recorte {
+  padding-bottom: 0;
+}
+.hero-recorte .hero-grid {
+  align-items: end;
+}
+.hero-recorte .texto-hero {
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+.hero-recorte .recorte img {
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Hero simple (Contact, Podcast) */
+.hero-simple {
+  text-align: left;
+}
+.hero-simple .lead {
+  max-width: 40em;
+}
+
+/* ==========================================================================
+   Texto + fotografía
+   ========================================================================== */
+.split {
+  display: grid;
+  gap: clamp(2.75rem, 5vw, 4.5rem);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .split.inverso {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .split.inverso > .foto {
+    order: 2;
+  }
+  .split.arriba {
+    align-items: start;
+  }
+  .split.arriba > .foto {
+    position: sticky;
+    top: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   Tarjetas numeradas (01, 02, 03…)
+   ========================================================================== */
+.tarjetas {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  counter-reset: tarjeta;
+}
+.tarjeta,
+.lista-num li {
+  counter-increment: tarjeta;
+  padding: 1.6rem 1.5rem 1.7rem;
+  background: var(--crema-claro);
+  border-top: 4px solid var(--mostaza);
+}
+.fondo-crema .tarjeta,
+.fondo-crema .lista-num li {
+  background: var(--blanco);
+}
+.tarjeta::before,
+.lista-num li::before {
+  content: counter(tarjeta, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.6rem;
+  font: 400 2.3rem/1 var(--font-title);
+  color: var(--verde);
+}
+.tarjeta h3,
+.lista-num li strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font: 700 1.08rem/1.35 var(--font-text);
+  color: var(--navy);
+}
+.tarjeta p,
+.lista-num li {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+
+.lista-num {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  counter-reset: tarjeta;
+}
+@media (min-width: 900px) {
+  .tarjetas.dos { grid-template-columns: repeat(2, 1fr); }
+  .lista-num.tres { grid-template-columns: repeat(3, 1fr); }
+  .lista-num.dos { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ==========================================================================
+   Banda "idea central" (verde, esquinas abiertas)
+   ========================================================================== */
+.banda .contenedor {
+  max-width: 980px;
+}
+.banda-interior {
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+  text-align: center;
+}
+.banda-interior .lead {
+  max-width: 32em;
+  margin: 1.3rem auto 0;
+}
+
+/* ==========================================================================
+   Video
+   ========================================================================== */
+.video-marco {
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+}
+.video-marco video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
+/* ==========================================================================
+   Franja de organizaciones
+   ========================================================================== */
+.franja {
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  overflow: hidden;
+}
+.franja .eyebrow {
+  justify-content: center;
+  text-align: center;
+}
+.franja-pista {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  width: max-content;
+  margin-top: 1.5rem;
+  animation: franja 60s linear infinite;
+}
+.franja-pista img {
+  height: 46px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+.franja:hover .franja-pista {
+  animation-play-state: paused;
+}
+@keyframes franja {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}
+
+/* ==========================================================================
+   Portales
+   ========================================================================== */
+.portales {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  margin-top: 1rem;
+}
+.portal {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  background: var(--blanco);
+  border-top: 4px solid var(--mostaza);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.portal:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(27, 37, 58, 0.12);
+}
+.portal .portal-etiqueta {
+  font: 700 0.75rem/1 var(--font-text);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+.portal h3 {
+  margin: 0.6rem 0 0.5rem;
+  font: 400 2.2rem/1 var(--font-title);
+  color: var(--navy);
+}
+.portal p {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.portal .enlace-flecha {
+  align-self: flex-start;
+}
+
+/* ==========================================================================
+   Banda de contacto / cita (mostaza)
+   ========================================================================== */
+.cita {
+  font-family: var(--font-title);
+  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+  line-height: 1.02;
+  color: var(--navy);
+  text-wrap: balance;
+}
+.cita-autor {
+  display: block;
+  margin-top: 1.1rem;
+  font: 700 0.8rem/1 var(--font-text);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.contacto-pregunta {
+  margin-top: 2rem;
+  font: 700 1.15rem/1.45 var(--font-text);
+}
+
+/* ==========================================================================
+   Galerías
+   ========================================================================== */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.galeria img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.libros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.libros img {
+  width: 100%;
+  height: auto;
+}
+.medios {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.medios figure {
+  background: var(--blanco);
+}
+.medios figure.oscuro {
+  background: #000;
+}
+.medios img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+@media (min-width: 768px) {
+  .galeria { grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+  .libros { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .medios { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Lista de episodios (podcast) */
+.episodios {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.episodios li {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--mostaza);
+  background: rgba(237, 229, 217, 0.08);
+  font-style: italic;
+  line-height: 1.55;
+}
+@media (min-width: 900px) {
+  .episodios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Contacto
+   ========================================================================== */
+.contacto-grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .contacto-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.lista-check {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+}
+.lista-check li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.lista-check li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--mostaza);
+}
+.formulario {
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  background: var(--crema);
+}
+.formulario h2 {
+  margin-bottom: 1.25rem;
+  font: 400 2.2rem/1 var(--font-title);
+  color: var(--navy);
+}
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+.campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font: 700 0.78rem/1.2 var(--font-text);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(27, 37, 58, 0.35);
+  background: var(--blanco);
+  color: var(--navy);
+  font: 400 1rem/1.4 var(--font-text);
+}
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.campo input:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--mostaza);
+  outline-offset: 0;
+  border-color: var(--mostaza);
+}
+.formulario .btn {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   Podcast
+   ========================================================================== */
+.reproductor {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.reproductor iframe {
+  width: 100%;
+  height: 630px;
+  border: 0;
+  background: var(--blanco);
+}
+.reproductor .botones {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   PIE
+   ========================================================================== */
+.instagram {
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+.instagram .titulo-seccion {
+  margin-bottom: 0;
+}
+.instagram .botones {
+  margin-top: 1.5rem;
+}
+
+.pie {
+  padding-block: 3.5rem 2.5rem;
+  text-align: center;
+}
+.pie .logo-pie {
+  display: block;
+  width: 310px;
+  max-width: 100%;
+  margin: 0 auto 2rem;
+  background: var(--soporte-logo);
+}
+.pie .logo-pie img {
+  width: 100%;
+  height: auto;
+}
+.pie .redes {
+  justify-content: center;
+}
+.pie .iconRed {
+  background: var(--mostaza);
+}
+.pie .iconRed svg {
+  fill: var(--navy);
+}
+.pie a:hover > .iconRed {
+  background: var(--crema);
+}
+.pie-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  margin-top: 2rem;
+}
+.pie-nav a {
+  font: 700 0.78rem/2 var(--font-text);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+.pie-nav a:hover {
+  color: var(--mostaza);
+}
+.pie-legal {
+  margin-top: 1.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: rgba(237, 229, 217, 0.75);
+}
+
+/* WhatsApp flotante */
+#whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 15;
+}
+#whatsapp img {
+  width: 56px;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+#whatsapp a:hover img {
+  transform: scale(1.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
