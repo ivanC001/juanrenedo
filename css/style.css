@@ -11,17 +11,18 @@
      oscuros. Nunca blanco sobre mostaza en textos pequeños.
 
    TIPOGRAFÍA (pág. 9)
-   - Títulos: Bebas Kai (sustituta web mientras no haya archivo: Bebas Neue)
+   - Títulos: Bebas Kai (web: Bebas Kai vía cdnfonts)
    - Subtítulos, datos y llamadas a la acción: Creato Display negrita
    - Párrafos: Creato Display regular / ligera
-     (sustituta web mientras no haya archivo: Inter)
+     (web: Creato Display vía cdnfonts)
    Si se instalan Bebas Kai / Creato Display, el navegador las usa primero.
 
    LOGOTIPO (pág. 4–6)
    - Versión oficial centrada, sin deformar ni recolorear, sobre soporte
      claro y uniforme, mínimo 280 px de ancho y margen libre del 5 %.
    ========================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap");
+@import url("https://fonts.cdnfonts.com/css/bebas-kai");
+@import url("https://fonts.cdnfonts.com/css/creato-display");
 
 :root {
   --mostaza: #CD9E3E;
@@ -35,7 +36,7 @@
   --texto-suave: #4A5366;
 
   --font-title: "Bebas Kai", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  --font-text: "Creato Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Creato Display", "Helvetica Neue", Arial, sans-serif;
 
   --contenedor: 1140px;
   --gutter: clamp(16px, 4vw, 32px);
@@ -345,46 +346,44 @@ ul, ol {
 }
 
 /* ==========================================================================
-   CABECERA — el logotipo va sobre soporte claro y uniforme
+   CABECERA — logotipo horizontal sobre fondo blanco y uniforme
    ========================================================================== */
 .cabecera {
-  background: var(--soporte-logo);
+  position: relative;
+  z-index: 20;
+  background: var(--blanco);
 }
 .cabecera-barra {
   display: grid;
-  grid-template-columns: 1fr;
-  justify-items: center;
+  grid-template-columns: 1fr auto;
   align-items: center;
+  gap: 1rem;
   max-width: 1320px;
   margin-inline: auto;
-  padding: 10px var(--gutter);
+  padding: 12px var(--gutter);
 }
 .cabecera .logo {
   display: block;
+  justify-self: start;
+  /* área de seguridad del identificador */
+  padding: 6px 0;
 }
 .cabecera .logo img {
-  /* el archivo ya incluye el margen de seguridad del 5 % */
-  width: 310px;
+  display: block;
+  width: min(330px, calc(100vw - 2 * var(--gutter) - 64px));
   height: auto;
 }
-.cabecera .redes,
-.cabecera .suscribir {
+.cabecera .acciones {
   display: none;
 }
 
 .menu-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  width: 100%;
-  min-height: 52px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   border: 0;
   background: var(--navy);
-  color: var(--crema);
-  font: 700 0.85rem/1 var(--font-text);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .menu-button .barras {
@@ -444,19 +443,17 @@ ul, ol {
 
 @media (min-width: 900px) {
   .cabecera-barra {
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto 1fr;
     padding: 14px var(--gutter);
   }
-  .cabecera .redes {
-    display: flex;
-    justify-self: start;
-  }
-  .cabecera .suscribir {
-    display: inline-flex;
-    justify-self: end;
-  }
   .cabecera .logo img {
-    width: 320px;
+    width: clamp(330px, 30vw, 420px);
+  }
+  .cabecera .acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
   }
   .menu-button {
     display: none;
@@ -473,7 +470,7 @@ ul, ol {
   }
   .cabecera nav a {
     position: relative;
-    padding: 1.15rem 1.4rem;
+    padding: 1.1rem 1.4rem;
     font-size: 0.82rem;
   }
   .cabecera nav a.active::after {
@@ -481,7 +478,7 @@ ul, ol {
     position: absolute;
     left: 1.4rem;
     right: 1.6rem;
-    bottom: 0.7rem;
+    bottom: 0.65rem;
     height: 2px;
     background: var(--mostaza);
   }
@@ -1023,11 +1020,557 @@ a:hover > .iconRed svg {
   transform: scale(1.07);
 }
 
+/* ==========================================================================
+   HOME — titular del intro (contenido anterior con la tipografía de marca)
+   ========================================================================== */
+.intro-h1 {
+  display: grid;
+  gap: 0.12em;
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.intro-h1 span {
+  display: block;
+}
+.intro-h1 .l-elite {
+  font-size: clamp(4.4rem, 13vw, 8.8rem);
+  line-height: 0.82;
+}
+.intro-h1 .l-palcos {
+  font-size: clamp(1.9rem, 4.6vw, 3.3rem);
+}
+.intro-h1 .l-riqueza mark {
+  display: inline-block;
+  padding: 0.08em 0.3em 0;
+  background: var(--navy);
+  color: var(--blanco);
+  font-size: clamp(1.9rem, 4.6vw, 3.3rem);
+}
+.intro-h1 .l-agenda {
+  margin-top: 0.35rem;
+  font: 700 clamp(0.82rem, 1.5vw, 1rem)/1.4 var(--font-text);
+  letter-spacing: 0.14em;
+}
+.intro-h1 .l-turbinando {
+  margin-top: 0.3rem;
+  font-size: clamp(2.3rem, 5.6vw, 4rem);
+}
+.intro-h1 .l-turbinando em {
+  font-style: normal;
+  color: var(--verde);
+}
+.intro-h1 .l-cifras {
+  font-size: clamp(1.45rem, 3.3vw, 2.35rem);
+}
+
+/* Presentación en audio sobre la foto del escenario */
+.presentacion {
+  position: relative;
+}
+.presentacion .sold-out {
+  position: absolute;
+  top: 22px;
+  left: -10px;
+  z-index: 2;
+  padding: 0.45rem 1.2rem 0.3rem;
+  background: var(--navy);
+  color: var(--mostaza);
+  font: 400 1.6rem/1 var(--font-title);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+.btn-sonido {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: var(--navy);
+  color: var(--crema);
+  font: 700 0.85rem/1.2 var(--font-text);
+  letter-spacing: 0.14em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-sonido:hover {
+  background: var(--verde);
+}
+.btn-sonido-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--mostaza);
+}
+.btn-sonido-icono svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--navy);
+}
+.btn-sonido-texto {
+  flex: 1;
+}
+.btn-sonido-barra {
+  display: none;
+  flex-basis: 100%;
+  height: 3px;
+  background: rgba(237, 229, 217, 0.25);
+}
+.btn-sonido-barra span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--mostaza);
+}
+.btn-sonido[aria-pressed="true"] .btn-sonido-barra {
+  display: block;
+}
+.video-audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Libro, portales y podcast */
+.libro-azul {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.libro-azul img {
+  width: 100%;
+  height: auto;
+}
+.portales-logos {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.portales-logos a {
+  display: block;
+  width: min(320px, 80%);
+  transition: transform 0.2s ease;
+}
+.portales-logos a:hover {
+  transform: translateY(-4px);
+}
+.portales-logos img {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 768px) {
+  .portales-logos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.celular {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.celular img,
+.logo-podcast img,
+.logo-podcast-grande img {
+  width: 100%;
+  height: auto;
+}
+.logo-podcast {
+  max-width: 420px;
+  margin-bottom: 1.25rem;
+}
+.logo-podcast-grande {
+  max-width: 560px;
+  margin: 0 auto 1.5rem;
+}
+
+.mejora-texto {
+  margin-top: 1.5rem;
+  padding-left: 1.1rem;
+  border-left: 4px solid var(--mostaza);
+}
+.mejora-texto p {
+  font: 700 1.1rem/1.5 var(--font-text);
+}
+.mejora-texto p + p {
+  margin-top: 0.3rem;
+}
+.fondo-verde .mejora-texto p,
+.fondo-navy .mejora-texto p {
+  color: var(--blanco);
+}
+
+/* Galería "Sígueme en Instagram" */
+.instagram-fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  max-width: 1100px;
+  margin: 1.75rem auto 0;
+}
+.instagram-fotos a {
+  display: block;
+  overflow: hidden;
+}
+.instagram-fotos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.instagram-fotos a:hover img {
+  transform: scale(1.05);
+}
+@media (min-width: 768px) {
+  .instagram-fotos {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* Filete mostaza sobre los títulos de sección */
+.con-filete::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 5px;
+  margin-bottom: 1rem;
+  background: var(--mostaza);
+}
+.texto-centro .con-filete::before {
+  margin-inline: auto;
+}
+
+.subrayado {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.hero .lead + .lead {
+  margin-top: 0.8rem;
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA — jerarquía con Bebas Kai (títulos) y Creato Display (textos)
+   ========================================================================== */
+body {
+  font-family: var(--font-text);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.titulo-xl {
+  font-size: clamp(3.6rem, 10vw, 7.2rem);
+  line-height: 0.88;
+}
+.titulo-seccion {
+  font-size: clamp(2.9rem, 6.4vw, 4.8rem);
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+}
+.titulo-banda {
+  font-size: clamp(3rem, 7.5vw, 5.6rem);
+  line-height: 0.9;
+}
+.eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+.lead {
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+.lead b,
+.lead strong {
+  font-weight: 700;
+}
+.texto p {
+  max-width: 62ch;
+}
+.texto p:not(.lead) {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+/* texto corrido en tono suave; las negritas en azul marino como acento */
+.fondo-blanco .texto,
+.fondo-crema .texto {
+  color: var(--texto-suave);
+}
+.fondo-blanco .texto .lead,
+.fondo-crema .texto .lead,
+.fondo-blanco .texto b,
+.fondo-crema .texto b,
+.fondo-blanco .texto strong,
+.fondo-crema .texto strong {
+  color: var(--navy);
+}
+.fondo-blanco .texto .titulo-seccion,
+.fondo-crema .texto .titulo-seccion {
+  color: var(--navy);
+}
+.fondo-navy b,
+.fondo-verde b,
+.fondo-navy strong,
+.fondo-verde strong {
+  color: var(--blanco);
+}
+.btn {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.tarjeta h3,
+.lista-num li strong {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.tarjeta::before,
+.lista-num li::before {
+  font-size: 2.6rem;
+}
+.intro-h1 .l-agenda,
+.cita-autor,
+.pie-legal {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   INTRO DE LA HOME — video de fondo atenuado
+   ========================================================================== */
+.hero-con-video {
+  position: relative;
+  isolation: isolate;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  /* leve desenfoque: el video queda como textura y no compite con el titular */
+  filter: blur(2px);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   SOBRE MÍ — "Mi Objetivo" con columna de datos destacados
+   ========================================================================== */
+.objetivo-grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.objetivo-datos {
+  order: -1;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  background: var(--navy);
+  color: var(--crema);
+  border-top: 5px solid var(--mostaza);
+}
+.objetivo-datos .datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+}
+.objetivo-datos .datos li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.dato-icono {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.35rem;
+  border-radius: 50%;
+  background: var(--mostaza);
+  color: var(--navy);
+}
+.dato-icono svg {
+  width: 22px;
+  height: 22px;
+}
+.dato-num {
+  font: 400 clamp(2.2rem, 4vw, 2.8rem)/0.95 var(--font-title);
+  letter-spacing: 0.01em;
+  color: var(--blanco);
+}
+.objetivo-datos .datos li:last-child .dato-num {
+  font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+}
+.dato-txt {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(237, 229, 217, 0.85);
+}
+.objetivo-cita {
+  margin-top: 2rem;
+  padding: 1.25rem 0 0 1.1rem;
+  border-top: 1px solid rgba(237, 229, 217, 0.18);
+  border-left: 4px solid var(--mostaza);
+}
+.objetivo-cita p {
+  font: 400 clamp(1.6rem, 2.8vw, 2rem)/1.05 var(--font-title);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+.objetivo-cita cite {
+  display: block;
+  margin-top: 0.6rem;
+  font: 700 0.75rem/1 var(--font-text);
+  font-style: normal;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mostaza);
+}
+@media (min-width: 960px) {
+  .objetivo-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+  .objetivo-datos {
+    order: 2;
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Listas numeradas con íconos (12 beneficios · 10 razones)
+   ========================================================================== */
+.lista-num.con-iconos li {
+  position: relative;
+  padding: 1.6rem 1.5rem 1.8rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lista-num.con-iconos li::before {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.4rem;
+  margin: 0;
+  font-size: 2.8rem;
+  color: rgba(27, 37, 58, 0.14);
+}
+.lista-icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background: rgba(205, 158, 62, 0.16);
+  color: var(--verde);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lista-icono svg {
+  width: 26px;
+  height: 26px;
+}
+.lista-num.con-iconos li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(27, 37, 58, 0.1);
+}
+.lista-num.con-iconos li:hover .lista-icono {
+  background: var(--mostaza);
+  color: var(--navy);
+}
+.lista-num.con-iconos li strong {
+  padding-right: 3rem;
+}
+
+/* ==========================================================================
+   Carrusel de dos filas (12 beneficios)
+   ========================================================================== */
+.carrusel {
+  display: grid;
+  gap: 18px;
+  padding: 8px 0 18px;
+  overflow-x: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.carrusel.animado {
+  overflow: hidden;
+}
+.carrusel .carrusel-fila {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+}
+.carrusel .carrusel-fila li {
+  flex: none;
+  width: 320px;
+  margin-right: 18px;
+}
+.carrusel .carrusel-fila li::before {
+  content: attr(data-num);
+}
+.carrusel.animado .carrusel-fila:first-child {
+  animation: carruselIzq var(--dur, 45s) linear infinite;
+}
+.carrusel.animado .carrusel-fila:last-child {
+  animation: carruselDer var(--dur, 45s) linear infinite;
+}
+.carrusel.animado:hover .carrusel-fila,
+.carrusel.animado:focus-within .carrusel-fila {
+  animation-play-state: paused;
+}
+@keyframes carruselIzq {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes carruselDer {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (max-width: 600px) {
+  .carrusel .carrusel-fila li {
+    width: 270px;
+    margin-right: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrusel.animado {
+    overflow-x: auto;
+  }
+  .carrusel.animado .carrusel-fila {
+    animation: none;
   }
 }

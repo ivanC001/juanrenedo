@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap");
+@import url("https://fonts.cdnfonts.com/css/bebas-kai");
+@import url("https://fonts.cdnfonts.com/css/creato-display");
 @font-face {
   font-family: var(--font-text);
   src: url("../assets/fonts/Campton-Light.otf");
@@ -865,7 +866,7 @@ footer .copy .redes {
   --crema-claro: #F6F1EA;
   --soporte-logo: #F3F3F5;
   --font-title: "Bebas Kai", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  --font-text: "Creato Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Creato Display", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--font-text);
 }
 
@@ -1165,4 +1166,207 @@ footer a:hover .iconRed {
 }
 footer .h3chico {
   color: var(--crema);
+}
+
+/* ==========================================================================
+   TESTIMONIOS — rediseño con la marca (tarjetas + carrusel continuo)
+   ========================================================================== */
+#empires {
+  background-color: var(--navy);
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+#empires .container .texto {
+  padding: 0 16px;
+}
+#empires .container .texto picture svg path {
+  fill: var(--mostaza) !important;
+}
+#empires .container .texto h2 {
+  max-width: 900px;
+  margin: 1.1rem auto 3rem;
+  color: #ffffff;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 0.95;
+}
+#empires .container .texto h2 span {
+  color: var(--mostaza);
+}
+#empires .container .testimonialsContainer {
+  display: grid;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 6px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+#empires .container .testimonialsContainer.animado {
+  overflow: hidden;
+}
+#empires .container .testimonialsContainer .testimonialGroup,
+#empires .container .testimonialsContainer .row2 {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  min-width: 0;
+  margin: 0;
+}
+#empires .container .testimonialsContainer.animado .row1 {
+  animation: testimoniosIzq var(--dur, 90s) linear infinite;
+}
+#empires .container .testimonialsContainer.animado .row2 {
+  animation: testimoniosDer var(--dur, 90s) linear infinite;
+}
+#empires .container .testimonialsContainer.animado:hover .testimonialGroup,
+#empires .container .testimonialsContainer.animado:focus-within .testimonialGroup {
+  animation-play-state: paused;
+}
+@keyframes testimoniosIzq {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes testimoniosDer {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+#empires .container .testimonialsContainer .testimonialGroup .testimonialItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 340px;
+  height: auto;
+  min-height: 250px;
+  margin: 0 20px 0 0;
+  padding: 58px 28px 24px;
+  background-color: #ffffff;
+  border-radius: 0;
+  border-top: 4px solid var(--mostaza);
+}
+#empires .container .testimonialsContainer .testimonialGroup .testimonialItem::before {
+  content: "\201C";
+  position: absolute;
+  top: 12px;
+  left: 24px;
+  font: 700 4.6rem/1 Georgia, "Times New Roman", serif;
+  color: var(--mostaza);
+}
+#empires .container .testimonialsContainer .testimonialGroup .testimonialItem .testimonial {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--navy);
+}
+#empires .container .testimonialsContainer .testimonialGroup .testimonialItem .testimonialUser {
+  position: static;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  margin-top: 22px;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(27, 37, 58, 0.12);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+#empires .testimonialAvatar {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--mostaza);
+  color: var(--navy);
+  font: 400 1.3rem/1 var(--font-title);
+  letter-spacing: 0.04em;
+}
+#empires .testimonialNombre {
+  font: 700 0.85rem/1.3 var(--font-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+#empires .testimonialPais {
+  font: 600 0.72rem/1.3 var(--font-text);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+@media (max-width: 600px) {
+  #empires .container .testimonialsContainer .testimonialGroup .testimonialItem {
+    width: 280px;
+    padding: 54px 22px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #empires .container .testimonialsContainer.animado {
+    overflow-x: auto;
+  }
+  #empires .container .testimonialsContainer.animado .testimonialGroup {
+    animation: none;
+  }
+}
+
+/* Cabecera compacta con logotipo horizontal sobre fondo blanco */
+header,
+header section {
+  background-color: #ffffff;
+}
+header section {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+header .tituloHeader {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-items: flex-start;
+}
+header .tituloHeader a {
+  display: block;
+  padding: 6px 0;
+}
+header .tituloHeader img {
+  width: min(330px, calc(100vw - 96px));
+  height: auto;
+}
+header .menu-button {
+  grid-column: 2;
+  grid-row: 1;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  justify-content: center;
+}
+@media screen and (min-width: 768px) {
+  header section {
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    padding: 14px 32px;
+  }
+  header section .tituloHeader img {
+    width: clamp(320px, 30vw, 420px);
+  }
+  header section .redes {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  header #subscribe {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
 }

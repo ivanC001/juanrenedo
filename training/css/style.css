@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap");
+@import url("https://fonts.cdnfonts.com/css/bebas-kai");
+@import url("https://fonts.cdnfonts.com/css/creato-display");
 @font-face {
   font-family: var(--font-text);
   src: url("../assets/fonts/Campton-Light.otf");
@@ -1050,7 +1051,7 @@ footer .copy .redes {
   --crema-claro: #F6F1EA;
   --soporte-logo: #F3F3F5;
   --font-title: "Bebas Kai", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  --font-text: "Creato Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Creato Display", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--font-text);
 }
 
@@ -1350,4 +1351,61 @@ footer a:hover .iconRed {
 }
 footer .h3chico {
   color: var(--crema);
+}
+
+/* Cabecera compacta con logotipo horizontal sobre fondo blanco */
+header,
+header section {
+  background-color: #ffffff;
+}
+header section {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+header .tituloHeader {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-items: flex-start;
+}
+header .tituloHeader a {
+  display: block;
+  padding: 6px 0;
+}
+header .tituloHeader img {
+  width: min(330px, calc(100vw - 96px));
+  height: auto;
+}
+header .menu-button {
+  grid-column: 2;
+  grid-row: 1;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  justify-content: center;
+}
+@media screen and (min-width: 768px) {
+  header section {
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    padding: 14px 32px;
+  }
+  header section .tituloHeader img {
+    width: clamp(320px, 30vw, 420px);
+  }
+  header section .redes {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  header #subscribe {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
 }
