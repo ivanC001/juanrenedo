@@ -1574,3 +1574,128 @@ body {
     animation: none;
   }
 }
+/* ==========================================================================
+   SOBRE MÍ — fotos dentro del texto y realces tipográficos (dic. 2026)
+   Negritas en azul marino, realce mostaza bajo las ideas clave (recurso del
+   bloque "AL ÉXITO"), frases destacadas y párrafos en tarjeta para cortar
+   los bloques largos de texto. Sobre fondos oscuros el realce es texto
+   mostaza (nunca mostaza como fondo de texto pequeño blanco).
+   ========================================================================== */
+#about .texto b,
+#about .texto strong,
+#about .lead b {
+  color: var(--navy);
+  font-weight: 700;
+}
+#about mark {
+  color: var(--navy);
+  font-weight: 600;
+  background: linear-gradient(180deg, transparent 58%, rgba(205, 158, 62, 0.55) 58%, rgba(205, 158, 62, 0.55) 94%, transparent 94%);
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#about .fondo-navy .texto b,
+#about .fondo-verde .texto b,
+#about .fondo-navy .lead b,
+#about .fondo-verde .lead b {
+  color: #fff;
+}
+#about .fondo-navy mark,
+#about .fondo-verde mark {
+  color: var(--mostaza);
+  background: none;
+  padding: 0;
+  font-weight: 700;
+}
+
+/* Frase destacada: idea central en tamaño grande con filete mostaza */
+#about .frase-destacada {
+  max-width: 62ch;
+  margin-block: 1.8em;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 4px solid var(--mostaza);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--navy);
+}
+#about .texto p + .frase-destacada,
+#about .texto .frase-destacada + p { margin-top: 1.8em; }
+
+/* Párrafo en tarjeta */
+#about .destacado {
+  max-width: 68ch;
+  padding: 1.1em 1.35em;
+  border-left: 4px solid var(--mostaza);
+  border-radius: 0 14px 14px 0;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(27, 37, 58, 0.07);
+}
+#about .fondo-navy .destacado,
+#about .fondo-verde .destacado {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+}
+
+/* Lista de empresas en versalitas para que se lea como "logos" */
+#about .marcas-texto {
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+}
+
+/* Foto horizontal intercalada en el texto */
+#about .foto-texto {
+  margin: 2em 0;
+  max-width: 68ch;
+  position: relative;
+}
+#about .foto-texto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(27, 37, 58, 0.14);
+}
+#about .foto-texto::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  bottom: -12px;
+  width: 70px;
+  height: 70px;
+  border-left: 3px solid var(--mostaza);
+  border-bottom: 3px solid var(--mostaza);
+  pointer-events: none;
+}
+
+/* Dos fotos apiladas (principal con marco + secundaria superpuesta) */
+#about .foto-pila figure { margin: 0; }
+#about .foto-pila .foto-secundaria {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  margin: -22% 0 0 auto;
+  border: 6px solid var(--crema);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(27, 37, 58, 0.18);
+}
+#about .foto-pila .foto-secundaria img {
+  aspect-ratio: 4 / 3;
+  object-position: 50% 12%;
+  background: #fff;
+}
+
+/* Fotos en las secciones oscuras: retrato con esquinas mostaza */
+#about_press .foto img,
+#controversias .foto img { border-radius: 4px; }
+#controversias .foto img { object-position: 50% 25%; }
+#about_press .split,
+#controversias .split { align-items: start; }
+@media (max-width: 600px) {
+  #about .foto-pila .foto-secundaria { width: 56%; margin-right: 10px; }
+}

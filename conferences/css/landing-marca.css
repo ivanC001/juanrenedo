@@ -1,0 +1,280 @@
+/* ==========================================================================
+   JUAN RENEDO · SPEAKERS MENTOR — Identidad para las landings de webinar
+   (conferences/gym, conferences/idiomas, conferences/educacion)
+
+   Se carga DESPUÉS de assets/css/style.css y solo cambia lo visual:
+   - Color principal Mostaza #CD9E3E; secundarios Verde #004225,
+     Crema #EDE5D9 y Azul marino #1B253A (Manual de Marca).
+   - Títulos en Bebas Kai; textos y llamadas a la acción en Creato Display.
+   - Contraste: la mostaza solo va como texto sobre fondos oscuros; sobre
+     fondos claros los acentos son azul marino con barra mostaza.
+   - Se reemplazan los fondos fotográficos y adornos naranjas/celestes por
+     fondos lisos de marca.
+   ========================================================================== */
+@import url("https://fonts.cdnfonts.com/css/bebas-kai");
+@import url("https://fonts.cdnfonts.com/css/creato-display");
+
+:root {
+  --mostaza: #CD9E3E;
+  --verde: #004225;
+  --crema: #EDE5D9;
+  --navy: #1B253A;
+  --papel: #FBFAF7;
+  --arena: #F3EFE8;
+  --suave: #4E586A;
+  --titulo: "Bebas Kai", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --texto: "Creato Display", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Tipografía ---------- */
+body { color: var(--navy); font-family: var(--texto); }
+h1, h2, h3, h4, h5, h6, p, li, a, span, button, input, label,
+.testimonials-head p, .dummy_content p, p.bottom, footer li a,
+.modal-footer p, .email a, #about-us-bottom h5, #about-us-bottom p {
+  font-family: var(--texto);
+}
+.banner h1,
+.section-head h2,
+.testimonials-head h2,
+#host h2,
+.coaches-content h4,
+.details-section .bottom-container .item-single .time,
+.modal-body .section-title h2 {
+  font-family: var(--titulo) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+}
+.schedule-left h2 {
+  font-family: var(--titulo) !important;
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.schedule-right h3,
+.schedule-right p {
+  font-family: var(--texto) !important;
+}
+.section-head h2 { font-size: 64px; color: var(--navy); }
+.testimonials-head h2 { font-size: 58px; color: var(--navy); }
+
+/* Acentos sobre fondo claro: azul marino con barra mostaza */
+.section-head h2 b,
+.testimonials-head h2 b {
+  color: var(--navy);
+  font-weight: 400;
+  background: linear-gradient(180deg, transparent 60%, var(--mostaza) 60%, var(--mostaza) 90%, transparent 90%);
+  padding: 0 0.05em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.testimonials-head p b { color: var(--navy); }
+
+/* Filetes: la línea celeste/amarilla se reemplaza por un filete mostaza */
+figure > img[src*="bdr1"],
+figure > img[src*="ybdr"] { display: none; }
+figure:has(> img[src*="bdr1"])::before,
+figure:has(> img[src*="ybdr"])::before {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 3px;
+  margin: 22px auto 0;
+  background: var(--mostaza);
+}
+
+/* ---------- Cabecera clara con el logotipo horizontal ---------- */
+header.fixed-top,
+header.sticky,
+.fixed-top {
+  background: rgba(255, 255, 255, 0.97) !important;
+  box-shadow: 0 6px 24px rgba(27, 37, 58, 0.08);
+  border-bottom: 1px solid rgba(27, 37, 58, 0.08);
+}
+header .navbar { background-color: transparent; padding-block: 8px; }
+.light-logo { width: auto; height: 46px; padding: 0; }
+.navbar-nav .nav-item { font-size: 16px; }
+header .navbar-nav .nav-link {
+  color: var(--navy) !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+header .navbar-nav .nav-link:hover,
+.nav-link:hover { color: var(--verde) !important; }
+header .navbar-nav .nav-link.active { box-shadow: inset 0 -2px 0 var(--mostaza); }
+.navbar-toggler { border-color: rgba(27, 37, 58, 0.2); }
+
+/* ---------- Portada ---------- */
+.banner {
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(205, 158, 62, 0.1), transparent 38%),
+    radial-gradient(circle at 6% 96%, rgba(0, 66, 37, 0.7), transparent 46%);
+  background-color: var(--navy);
+  padding-top: 130px;
+}
+.banner h3 { color: var(--mostaza); font-weight: 700; letter-spacing: 0.02em; }
+.banner h2 { font-weight: 600; }
+.banner h1 { font-size: 88px; }
+.banner h1 b { color: var(--mostaza); font-weight: 400; }
+.banner h1::after,
+.banner h1 b::after { content: none; display: none; }
+video {
+  border: 0;
+  border-radius: 16px;
+  background-color: var(--navy);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Botón principal: texto azul marino sobre mostaza */
+.main-button .btn,
+.main-button .btn:focus {
+  background: var(--mostaza);
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 46px;
+  box-shadow: 0 12px 30px rgba(205, 158, 62, 0.28);
+}
+.main-button .btn:hover { background: #E0B458; }
+.main-button .btn .text-white,
+.main-button .btn.text-white { color: var(--navy) !important; }
+.main-button .btnmain { font-weight: 700; font-size: 24px; letter-spacing: 0.02em; }
+.main-button .btnsub { font-size: 15px; }
+
+/* Contador */
+.timer .col-12 {
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(27, 37, 58, 0.16);
+}
+.timer h4, .timer h4 b, .text-red { color: var(--navy) !important; }
+.timer h4 b { font-family: var(--titulo); font-weight: 400; font-size: 40px; letter-spacing: 0.02em; }
+.timer h4::after { content: none; display: none; }
+.details-section .bottom-container .item-single .time { color: var(--navy); font-size: 56px; }
+.details-section .bottom-container .item-single .period { color: var(--verde); letter-spacing: 0.1em; }
+
+/* ---------- Secciones ---------- */
+#coaches { background-color: #fff; }
+#coaches .section-head li img { filter: grayscale(1) brightness(0.35); }
+.section-head h3 { color: var(--suave); }
+.coaches-content {
+  border: 1px solid rgba(27, 37, 58, 0.12);
+  border-radius: 18px;
+  height: 100%;
+}
+.coaches-content h4 { font-size: 64px; color: var(--navy); }
+.coaches-content h5 { color: var(--verde); font-weight: 700; letter-spacing: 0.06em; }
+.coaches-content p { color: var(--suave); }
+
+/* "Un sistema inteligente…" */
+#about-us {
+  background:
+    radial-gradient(circle at 92% 0%, rgba(205, 158, 62, 0.08), transparent 40%),
+    var(--navy);
+}
+#about-us .section-head h2 b { color: var(--mostaza); background: none; padding: 0; }
+#about-us .bottom-content::before,
+#about-us .bottom-content::after { content: none; display: none; }
+#about-us-bottom figure img { filter: grayscale(1) contrast(1.05); }
+#about-us-bottom h5 { color: var(--navy); font-family: var(--texto); }
+#about-us-bottom p { color: var(--suave); font-family: var(--texto); }
+
+/* Fecha del webinar */
+#schedule {
+  background-image: none;
+  background-color: var(--verde);
+}
+.schedule-left { background-color: var(--mostaza); border-radius: 6px; }
+.schedule-left h2 { color: var(--navy); }
+.schedule-left h2 b { font-weight: 400; }
+.schedule-right { border-color: rgba(237, 229, 217, 0.4); }
+.schedule-right h3 { color: var(--mostaza); font-weight: 700; }
+.schedule-right p { color: #fff; }
+
+/* El experto */
+#testimonials { background-color: var(--arena); }
+.testimonials-head p { color: var(--suave); }
+.testimonials-head u { text-decoration-color: var(--mostaza); }
+.testimonials-bottom figure { border-radius: 14px; }
+
+/* Agenda por día */
+.tab { background-color: var(--crema); border-radius: 999px; display: inline-flex; padding: 4px; }
+.tab:hover { background-color: var(--crema); }
+.tab button { color: var(--navy); border-radius: 999px; font-weight: 700; font-size: 18px; }
+.tab button:hover { color: var(--verde); }
+.tab button.active { background-color: var(--navy); color: #fff; }
+.tabcontent { border-color: rgba(27, 37, 58, 0.12); }
+.ltiming::after { content: none; display: none; }
+.ltiming figure img { filter: grayscale(1) brightness(0.55); }
+.ltiming h5, .rtiming h4 { color: var(--navy); }
+.rtiming h5 { color: var(--verde); font-weight: 700; }
+.rtiming p { color: var(--suave); }
+
+/* Opiniones */
+#reviews { background-color: var(--papel); }
+.review-content p { color: var(--suave); }
+.review-content h5 { color: var(--navy); }
+
+/* Presentación de Juan */
+#host {
+  background-image: none;
+  background-color: var(--navy);
+}
+#host .lhost img { border-radius: 22px; }
+#host h2 { font-size: 64px; }
+#host h5, #host li b { color: var(--mostaza); }
+#host p, #host li { color: #E6E8EC; }
+
+/* Preguntas frecuentes */
+.accordion .accordion-section-title { color: var(--navy); font-size: 21px; }
+.accordion .accordion-section-title:hover { color: var(--verde); }
+.accordion .accordion-section-title.active {
+  color: var(--verde);
+  border-bottom-color: var(--mostaza);
+}
+.accordion .accordion-section-title:after { border-top-color: var(--navy); }
+.accordion .accordion-section-title.active:after { border-bottom-color: var(--mostaza); }
+.accordion-section-content p,
+.accordion-section-content li { color: var(--suave); }
+
+/* Pie */
+footer {
+  background-color: var(--navy);
+  border-top: 5px solid var(--mostaza);
+}
+footer img { width: 280px; max-width: 80%; height: auto; }
+.dummy_content p,
+p.bottom,
+footer li a,
+footer li a:hover { color: #AEB4C0; }
+footer li { border-right-color: rgba(174, 180, 192, 0.5); }
+footer li a:hover { color: var(--mostaza); }
+
+/* Formulario emergente */
+.modal-body .section-title h2 { font-size: 34px !important; color: var(--navy) !important; }
+.text-info { color: var(--verde) !important; }
+.modal-content { border-radius: 18px; }
+.form-control:focus { border-color: var(--mostaza); box-shadow: 0 0 0 0.2rem rgba(205, 158, 62, 0.25); }
+.progress-bar.bg-secondary { background-color: var(--verde) !important; }
+
+/* Utilidades */
+.backtotop { border-color: var(--navy); }
+.backtotop::after { border-color: var(--navy); }
+.preloadSpinner::after { border-color: var(--navy); border-top-color: var(--mostaza); background-color: var(--papel); }
+
+@media (max-width: 991px) {
+  .light-logo { height: 38px; }
+  header .navbar-collapse { padding-bottom: 10px; }
+  header .navbar-nav .nav-link.active { box-shadow: none; color: var(--verde) !important; }
+}
+@media (max-width: 767px) {
+  .banner { padding-top: 110px; }
+  .banner h1 { font-size: 54px; }
+  .section-head h2 { font-size: 46px; }
+  .testimonials-head h2 { font-size: 44px; }
+  #host h2 { font-size: 48px; }
+  .schedule-left h2 { font-size: 36px; }
+  .main-button .btnmain { font-size: 18px; }
+  .main-button .btn { padding: 14px 26px; }
+  .light-logo { height: 32px; }
+  .timer h4 b { font-size: 32px; }
+}
