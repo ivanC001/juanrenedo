@@ -1,4 +1,5 @@
 @import url("https://fonts.cdnfonts.com/css/bebas-kai");
+@import url("https://fonts.cdnfonts.com/css/bebas-neue");
 @import url("https://fonts.cdnfonts.com/css/creato-display");
 @font-face {
   font-family: var(--font-text);
@@ -1431,10 +1432,7 @@ header .menu-button {
 }
 .conf-hero h1 em {
   font-style: normal;
-  background: linear-gradient(180deg, transparent 60%, var(--mostaza) 60%, var(--mostaza) 90%, transparent 90%);
-  padding: 0 0.06em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--verde);
 }
 .conf-hero-sub {
   margin: 28px 0 0;
@@ -1480,4 +1478,16 @@ header .menu-button {
 @keyframes confIn {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Títulos de bloque en negrita (pedido del cliente, 11-dic-2026)
+   Bebas Neue Bold: misma familia que Bebas Kai, más gruesa. Sin subrayado.
+   ========================================================================== */
+.conf-hero h1,
+#empires .container .texto h2,
+#empires .container .texto h2 span,
+main section .container .titulo_linea h2 {
+  font-family: "Bebas Neue", "Bebas Kai", Impact, "Arial Narrow", sans-serif;
+  font-weight: 700;
 }

@@ -5,13 +5,16 @@
    Se carga DESPUÉS de assets/css/style.css y solo cambia lo visual:
    - Color principal Mostaza #CD9E3E; secundarios Verde #004225,
      Crema #EDE5D9 y Azul marino #1B253A (Manual de Marca).
-   - Títulos en Bebas Kai; textos y llamadas a la acción en Creato Display.
+   - Títulos de bloque en Bebas Neue Bold (misma familia que Bebas Kai, en
+     negrita, pedido del cliente 11-dic); textos y llamadas a la acción en
+     Creato Display.
    - Contraste: la mostaza solo va como texto sobre fondos oscuros; sobre
-     fondos claros los acentos son azul marino con barra mostaza.
+     fondos claros los acentos van en verde, sin subrayado.
    - Se reemplazan los fondos fotográficos y adornos naranjas/celestes por
      fondos lisos de marca.
    ========================================================================== */
 @import url("https://fonts.cdnfonts.com/css/bebas-kai");
+@import url("https://fonts.cdnfonts.com/css/bebas-neue");
 @import url("https://fonts.cdnfonts.com/css/creato-display");
 
 :root {
@@ -23,6 +26,7 @@
   --arena: #F3EFE8;
   --suave: #4E586A;
   --titulo: "Bebas Kai", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --titulo-fuerte: "Bebas Neue", "Bebas Kai", Impact, "Arial Narrow", sans-serif;
   --texto: "Creato Display", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -40,14 +44,14 @@ h1, h2, h3, h4, h5, h6, p, li, a, span, button, input, label,
 .coaches-content h4,
 .details-section .bottom-container .item-single .time,
 .modal-body .section-title h2 {
-  font-family: var(--titulo) !important;
-  font-weight: 400 !important;
+  font-family: var(--titulo-fuerte) !important;
+  font-weight: 700 !important;
   letter-spacing: 0.01em;
   line-height: 0.98;
 }
 .schedule-left h2 {
-  font-family: var(--titulo) !important;
-  font-weight: 400;
+  font-family: var(--titulo-fuerte) !important;
+  font-weight: 700;
   font-size: 46px;
   line-height: 1;
   letter-spacing: 0.01em;
@@ -59,15 +63,11 @@ h1, h2, h3, h4, h5, h6, p, li, a, span, button, input, label,
 .section-head h2 { font-size: 64px; color: var(--navy); }
 .testimonials-head h2 { font-size: 58px; color: var(--navy); }
 
-/* Acentos sobre fondo claro: azul marino con barra mostaza */
+/* Acentos sobre fondo claro: verde de marca, sin subrayado */
 .section-head h2 b,
 .testimonials-head h2 b {
-  color: var(--navy);
-  font-weight: 400;
-  background: linear-gradient(180deg, transparent 60%, var(--mostaza) 60%, var(--mostaza) 90%, transparent 90%);
-  padding: 0 0.05em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--verde);
+  font-weight: 700;
 }
 .testimonials-head p b { color: var(--navy); }
 
@@ -116,7 +116,7 @@ header .navbar-nav .nav-link.active { box-shadow: inset 0 -2px 0 var(--mostaza);
 .banner h3 { color: var(--mostaza); font-weight: 700; letter-spacing: 0.02em; }
 .banner h2 { font-weight: 600; }
 .banner h1 { font-size: 88px; }
-.banner h1 b { color: var(--mostaza); font-weight: 400; }
+.banner h1 b { color: var(--mostaza); font-weight: 700; }
 .banner h1::after,
 .banner h1 b::after { content: none; display: none; }
 video {
@@ -185,7 +185,7 @@ video {
 }
 .schedule-left { background-color: var(--mostaza); border-radius: 6px; }
 .schedule-left h2 { color: var(--navy); }
-.schedule-left h2 b { font-weight: 400; }
+.schedule-left h2 b { font-weight: 700; }
 .schedule-right { border-color: rgba(237, 229, 217, 0.4); }
 .schedule-right h3 { color: var(--mostaza); font-weight: 700; }
 .schedule-right p { color: #fff; }

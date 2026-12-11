@@ -1,20 +1,6 @@
-// Inicio — menú móvil, pestañas de conferencias, franja de empresas,
-// video de fondo con "Activa el sonido" y año del pie.
+// Inicio — pestañas de conferencias, franja de empresas,
+// presentación en ventana y año del pie.
 (() => {
-  // Menú móvil
-  const menuButton = document.querySelector('.menu-toggle')
-  const nav = document.querySelector('#main-nav')
-  if (menuButton && nav) {
-    const setMenu = open => {
-      menuButton.setAttribute('aria-expanded', String(open))
-      menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
-      nav.classList.toggle('is-open', open)
-    }
-    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'))
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)))
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false) })
-  }
-
   // Pestañas de conferencias (flechas, Inicio y Fin para moverse)
   const tabs = [...document.querySelectorAll('[role="tab"]')]
   const activate = (tab, moveFocus = false) => {
@@ -56,41 +42,21 @@
     band.classList.add('animado')
   }
 
-  // Video de presentación de fondo + "Activa el sonido"
-  // El video corre silenciado y atenuado; el botón le da audio desde el
-  // inicio y permite volver a silenciarlo.
-  const botonSonido = document.querySelector('.btn-sonido')
+  // Presentación en ventana: solo se reproduce (con sonido) cuando el
+  // visitante la abre; al cerrar se pausa.
+  const dialog = document.getElementById('video-dialog')
   const presentacion = document.getElementById('video-presentacion')
-  if (botonSonido && presentacion) {
-    const texto = botonSonido.querySelector('.btn-sonido-texto')
-    const barra = botonSonido.querySelector('.btn-sonido-barra span')
-    let escuchada = false
-    const conSonido = () => !presentacion.muted && !presentacion.paused
-    const actualizar = () => {
-      botonSonido.setAttribute('aria-pressed', String(conSonido()))
-      texto.textContent = conSonido() ? 'Silenciar presentación' : 'Activa el sonido'
-    }
-    botonSonido.addEventListener('click', () => {
-      if (conSonido()) {
-        presentacion.muted = true
-      } else {
-        if (!escuchada) {
-          presentacion.currentTime = 0
-          escuchada = true
-        }
-        presentacion.muted = false
-        presentacion.play().catch(() => {})
-      }
-      actualizar()
+  const abrir = document.querySelector('[data-video-open]')
+  if (dialog && presentacion && abrir && typeof dialog.showModal === 'function') {
+    abrir.addEventListener('click', () => {
+      dialog.showModal()
+      presentacion.play().catch(() => {})
     })
-    ;['play', 'pause', 'volumechange'].forEach(evento => presentacion.addEventListener(evento, actualizar))
-    presentacion.addEventListener('timeupdate', () => {
-      if (barra && presentacion.duration) {
-        barra.style.width = (100 * presentacion.currentTime / presentacion.duration) + '%'
-      }
-    })
-    // Con "movimiento reducido" el video no se reproduce solo
-    if (reduce) presentacion.pause()
+    dialog.querySelector('[data-video-close]').addEventListener('click', () => dialog.close())
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close() })
+    dialog.addEventListener('close', () => presentacion.pause())
+  } else if (abrir) {
+    abrir.hidden = true
   }
 
   const year = document.querySelector('#year')

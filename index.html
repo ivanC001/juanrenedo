@@ -15,7 +15,8 @@
     <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
     <link rel="icon" href="./assets/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="./css/inicio.css?v=20261210c">
+    <link rel="stylesheet" href="./css/comun.css?v=20261211c">
+    <link rel="stylesheet" href="./css/inicio.css?v=20261211a">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LP5MLQX368"></script>
 <script>
@@ -51,8 +52,6 @@
     <main id="contenido">
         <!-- Portada -->
         <section class="hero" id="inicio" aria-labelledby="hero-title">
-            <!-- Video de presentación como fondo atenuado; "Activa el sonido" le da audio -->
-            <video id="video-presentacion" class="hero-video" src="./assets/introVideo/Presentaci%C3%B3n%20Jota%20Renedo.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
             <div class="hero-copy">
                 <p class="eyebrow"><span class="eyebrow-mark"></span>Mentor de conferencistas</p>
                 <h1 id="hero-title">Tu experiencia<br>merece <em>un escenario.</em></h1>
@@ -63,10 +62,9 @@
                 </div>
                 <div class="hero-note">
                     <span class="note-line"></span><span>Del escenario, al éxito.</span>
-                    <button class="btn-sonido" type="button" aria-pressed="false" aria-controls="video-presentacion">
-                        <span class="btn-sonido-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg></span>
-                        <span class="btn-sonido-texto">Activa el sonido</span>
-                        <span class="btn-sonido-barra" aria-hidden="true"><span></span></span>
+                    <button class="btn-sonido" type="button" data-video-open aria-haspopup="dialog">
+                        <span class="btn-sonido-icono" aria-hidden="true"><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="btn-sonido-texto">Ver la presentación</span>
                     </button>
                 </div>
             </div>
@@ -304,8 +302,22 @@
         <nav aria-label="Navegación del pie de página">
             <a href="./pages/about.html">Sobre Juan</a><a href="./conferences/index.html">Conferencias</a><a href="./podcast/index.html">Podcast</a><a href="./training/index.html">Formación</a><a href="./pages/contact.html">Contacto</a>
         </nav>
-        <small>© <span id="year">2026</span> J RENEDO LLC · Juan Renedo · Speakers Mentor</small>
+        <div class="footer-redes" aria-label="Redes sociales de Juan Renedo">
+            <a href="https://www.instagram.com/juan.renedo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Juan Renedo"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+            <a href="https://www.youtube.com/@juan.renedo" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Juan Renedo"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a>
+            <a href="https://www.tiktok.com/@juan.renedo" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Juan Renedo"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14z"/></svg></a>
+            <a href="https://www.linkedin.com/in/juan-renedo-speakers-mentor/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Juan Renedo"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a>
+            <a href="https://x.com/soyjuanrenedo" target="_blank" rel="noopener noreferrer" aria-label="X de Juan Renedo"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
+            <a href="https://www.facebook.com/profile.php?id=61593699493560" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Juan Renedo"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg></a>
+        </div>
+        <small>© <span class="jr-anio">2026</span> J RENEDO LLC · Juan Renedo · Speakers Mentor</small>
     </footer>
+
+    <!-- Presentación: se reproduce con sonido solo cuando el visitante la abre -->
+    <dialog class="video-dialog" id="video-dialog" aria-label="Presentación de Juan Renedo">
+        <button class="video-close" type="button" data-video-close aria-label="Cerrar video">&times;</button>
+        <video id="video-presentacion" src="./assets/introVideo/Presentaci%C3%B3n%20Jota%20Renedo.mp4" controls playsinline preload="none"></video>
+    </dialog>
 
     <div id="whatsapp">
         <a href="https://wa.me/5511930331168?text=Hola,%20quiero%20saber%20m%C3%A1s%20informaci%C3%B3n%20acerca%20de%20sus%20conferencias%20y/o%20entrenamientos." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
@@ -313,7 +325,8 @@
         </a>
     </div>
 
-    <script src="./js/inicio.js?v=20261210c" defer></script>
+    <script src="./js/comun.js?v=20261211a" defer></script>
+    <script src="./js/inicio.js?v=20261211a" defer></script>
 </body>
 
 </html>

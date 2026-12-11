@@ -4,12 +4,15 @@
    cliente, con la identidad del Manual de Marca:
    - Color principal Mostaza #CD9E3E; secundarios Verde #004225,
      Crema #EDE5D9 y Azul marino #1B253A.
-   - Títulos en Bebas Kai; textos y llamadas a la acción en Creato Display.
+   - Títulos de bloque en Bebas Neue Bold (misma familia que Bebas Kai,
+     en negrita: pedido del cliente 11-dic); subtítulos en Bebas Kai;
+     textos y llamadas a la acción en Creato Display.
    - Contraste: la mostaza se usa como texto solo sobre fondos oscuros.
-     Sobre fondos claros los acentos van en azul marino con subrayado
-     mostaza (recurso del bloque "AL ÉXITO" del logotipo).
+     Sobre fondos claros las palabras destacadas de los títulos van en
+     verde, sin subrayado (el cliente pidió quitar la barra).
    ========================================================================== */
 @import url("https://fonts.cdnfonts.com/css/bebas-kai");
+@import url("https://fonts.cdnfonts.com/css/bebas-neue");
 @import url("https://fonts.cdnfonts.com/css/creato-display");
 
 :root {
@@ -25,6 +28,7 @@
   --blanco: #FFFFFF;
 
   --titulo: "Bebas Kai", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --titulo-fuerte: "Bebas Neue", "Bebas Kai", Impact, "Arial Narrow", sans-serif;
   --texto: "Creato Display", "Helvetica Neue", Arial, sans-serif;
 
   --radio: 20px;
@@ -65,19 +69,13 @@ h1, h2, h3 {
   letter-spacing: 0.01em;
   color: var(--navy);
 }
-h1 { font-size: clamp(58px, 7.4vw, 104px); margin-bottom: 26px; }
-h2 { font-size: clamp(46px, 5.6vw, 76px); margin-bottom: 22px; }
+h1, h2 { font-family: var(--titulo-fuerte); font-weight: 700; letter-spacing: 0.005em; }
+h1 { font-size: clamp(58px, 7.4vw, 104px); margin-bottom: 24px; }
+h2 { font-size: clamp(44px, 5.2vw, 72px); margin-bottom: 18px; }
 h3 { font-size: clamp(27px, 2.5vw, 34px); }
 
-/* Acento sobre fondo claro: azul marino con barra mostaza (como "AL ÉXITO") */
-h1 em, h2 em {
-  font-style: normal;
-  color: var(--navy);
-  background: linear-gradient(180deg, transparent 60%, var(--mostaza) 60%, var(--mostaza) 90%, transparent 90%);
-  padding: 0 0.06em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
+/* Acento sobre fondo claro: verde de marca, sin subrayado */
+h1 em, h2 em { font-style: normal; color: var(--verde); }
 /* Acento sobre fondo oscuro: texto mostaza */
 .oscuro h2 em, .podcast h2 em { color: var(--mostaza); background: none; padding: 0; }
 
@@ -115,41 +113,15 @@ h1 em, h2 em {
 }
 .text-link:hover, .inline-link:hover { color: var(--verde); }
 
-/* --------------------------------------------------------------------------
-   Cabecera
-   -------------------------------------------------------------------------- */
-.site-header {
-  height: 84px;
-  padding: 0 clamp(20px, 5vw, 80px);
-  display: flex; align-items: center; gap: 28px;
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(251, 250, 247, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(27, 37, 58, 0.08);
-}
-.logo img { height: 46px; width: auto; }
-.site-header nav { display: flex; gap: clamp(14px, 2.2vw, 34px); align-items: center; margin-left: auto; }
-.site-header nav a, .site-footer nav a {
-  font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: #4E586A;
-  transition: color 0.2s;
-}
-.site-header nav a:hover, .site-footer nav a:hover { color: var(--verde); }
-.site-header nav a[aria-current="page"] { color: var(--navy); box-shadow: inset 0 -2px 0 var(--mostaza); }
-.header-cta {
-  background: var(--navy); color: #fff; padding: 11px 22px; border-radius: 999px;
-  font-size: 14px; font-weight: 700; transition: background 0.2s, transform 0.2s;
-}
-.header-cta:hover { background: var(--verde); transform: translateY(-2px); }
-.menu-toggle { display: none; border: 0; background: none; padding: 8px; }
+/* Cabecera, pie y WhatsApp: css/comun.css */
 
 /* --------------------------------------------------------------------------
    Portada
    -------------------------------------------------------------------------- */
 .hero {
   isolation: isolate;
-  min-height: 660px;
-  padding: 90px var(--lateral) 96px;
+  min-height: 600px;
+  padding: 64px var(--lateral) 80px;
   display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4vw;
   position: relative; overflow: hidden;
 }
@@ -158,17 +130,10 @@ h1 em, h2 em {
   background: var(--crema); right: -120px; top: -220px; opacity: 0.5;
 }
 .hero-copy { max-width: 680px; position: relative; z-index: 1; }
-/* Video de presentación como textura de fondo (del inicio anterior) */
-.hero-video {
-  position: absolute; inset: 0; z-index: -1;
-  width: 100%; height: 100%; object-fit: cover;
-  opacity: 0.2; filter: blur(2px) grayscale(0.2); transform: scale(1.03);
-  pointer-events: none;
-}
 .hero-lede { font-size: 18px; line-height: 1.75; max-width: 540px; color: var(--suave); }
 .hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
 .hero-note {
-  display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 48px;
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 38px;
   font: 400 20px var(--titulo); letter-spacing: 0.06em; color: var(--navy);
 }
 .note-line { height: 2px; width: 46px; background: var(--mostaza); }
@@ -185,12 +150,19 @@ h1 em, h2 em {
   display: grid; place-items: center; flex: none;
 }
 .btn-sonido-icono svg { width: 19px; height: 19px; fill: var(--navy); }
-.btn-sonido-barra {
-  display: none; position: relative; width: 110px; height: 3px; border-radius: 3px;
-  background: rgba(237, 229, 217, 0.25); overflow: hidden;
+.btn-sonido-icono svg.play { margin-left: 3px; }
+
+/* Ventana de la presentación (solo se reproduce si el visitante la abre) */
+.video-dialog {
+  border: 0; padding: 0; background: #000; border-radius: 16px; overflow: visible;
+  width: min(92vw, 960px);
 }
-.btn-sonido-barra span { display: block; width: 0; height: 100%; background: var(--mostaza); }
-.btn-sonido[aria-pressed="true"] .btn-sonido-barra { display: block; }
+.video-dialog::backdrop { background: rgba(27, 37, 58, 0.85); }
+.video-dialog video { width: 100%; height: auto; border-radius: 16px; }
+.video-close {
+  position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: var(--mostaza); color: var(--navy); font-size: 26px; line-height: 1; cursor: pointer;
+}
 
 .hero-visual { min-height: 420px; display: grid; place-items: center; position: relative; }
 /* Libro sobre panel crema: el fondo blanco del mockup se funde con el panel */
@@ -255,8 +227,8 @@ h1 em, h2 em {
 /* --------------------------------------------------------------------------
    Secciones
    -------------------------------------------------------------------------- */
-.section { padding: clamp(80px, 10vw, 136px) var(--lateral); }
-.section-intro { max-width: 740px; margin: 0 auto 56px; text-align: center; }
+.section { padding: clamp(56px, 6.5vw, 92px) var(--lateral); }
+.section-intro { max-width: 740px; margin: 0 auto 40px; text-align: center; }
 .section-lede { max-width: 650px; margin: 0 auto; color: var(--suave); font-size: 17px; }
 
 /* Enfoque */
@@ -313,7 +285,7 @@ h1 em, h2 em {
 }
 .section-topline .section-kicker { margin: 0; }
 .topline-note { font-size: 14px; color: var(--suave); }
-.conference-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin: 42px 0 34px; }
+.conference-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin: 30px 0 26px; }
 .conference-heading h2 { margin: 0; }
 .conference-heading > p { max-width: 360px; color: var(--suave); font-size: 16px; margin-bottom: 6px; }
 .conference-tabs { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -370,7 +342,7 @@ h1 em, h2 em {
 .podcast { background: var(--navy); color: #fff; }
 .podcast .section-kicker { color: var(--mostaza); }
 .podcast h2 { color: #fff; }
-.podcast-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 6vw; align-items: center; margin-bottom: 48px; }
+.podcast-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 6vw; align-items: center; margin-bottom: 36px; }
 .podcast-head p { font-size: 16px; color: #D2D6DE; max-width: 520px; margin-bottom: 14px; }
 .podcast-head .podcast-lede { font-size: 19px; color: #fff; font-weight: 600; }
 .podcast-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
@@ -456,40 +428,18 @@ h1 em, h2 em {
 .contact-social a b { color: var(--navy); font-size: 14px; }
 
 /* Instagram */
-.instagram { background: var(--papel); padding-bottom: clamp(60px, 7vw, 96px); }
+.instagram { background: var(--papel); padding-bottom: clamp(48px, 5.5vw, 72px); }
 .instagram .section-intro { margin-bottom: 34px; }
 .instagram-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; max-width: 1180px; margin: auto; }
 .instagram-grid a { display: block; overflow: hidden; border-radius: 14px; }
 .instagram-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.35s; }
 .instagram-grid a:hover img { transform: scale(1.05); }
 
-/* Pie */
-.site-footer {
-  padding: 34px clamp(20px, 5vw, 80px); background: #fff; border-top: 1px solid var(--linea);
-  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px 36px;
-}
-.footer-logo img { height: 52px; width: auto; }
-.site-footer nav { display: flex; gap: 22px; justify-content: flex-end; flex-wrap: wrap; }
-.site-footer small {
-  grid-column: 1 / -1; border-top: 1px solid var(--linea); padding-top: 16px;
-  color: #6B7383; font-size: 12px; letter-spacing: 0.04em;
-}
-
-/* WhatsApp flotante */
-#whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 40; }
-#whatsapp img { width: 56px; height: 56px; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.2)); }
-
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
-@media (max-width: 1100px) {
-  .site-header { gap: 16px; }
-  .site-header nav { gap: 14px; }
-  .site-header nav a { font-size: 13px; }
-  .logo img { height: 38px; }
-}
 @media (max-width: 980px) {
-  .hero { padding-top: 72px; }
+  .hero { padding-top: 56px; }
   .hero-visual { min-height: 370px; }
   .hero-stamp { font-size: 17px; padding: 10px 14px; }
   .about { gap: 48px; }
@@ -499,28 +449,9 @@ h1 em, h2 em {
 }
 @media (max-width: 900px) {
   html { scroll-padding-top: 74px; }
-  .site-header { height: 72px; padding: 0 20px; justify-content: space-between; }
-  .logo img { height: 34px; }
-  .menu-toggle {
-    display: flex; width: 44px; height: 44px; flex-direction: column; justify-content: center;
-    align-items: center; gap: 5px; margin-left: auto; cursor: pointer;
-  }
-  .menu-toggle span { height: 2px; width: 22px; background: var(--navy); display: block; transition: transform 0.2s, opacity 0.2s; }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
-  .site-header nav {
-    display: none; position: absolute; left: 0; right: 0; top: 72px; background: var(--papel);
-    padding: 12px 22px 22px; border-bottom: 1px solid var(--linea);
-    box-shadow: 0 20px 28px rgba(27, 37, 58, 0.08); flex-direction: column; align-items: stretch; gap: 0;
-  }
-  .site-header nav.is-open { display: flex; }
-  .site-header nav a { padding: 13px 2px; border-bottom: 1px solid var(--linea); font-size: 15px; }
-  .site-header nav a[aria-current="page"] { box-shadow: none; color: var(--verde); }
-  .header-cta { padding: 10px 16px; font-size: 13px; }
 }
 @media (max-width: 760px) {
-  .hero { padding: 56px 20px 92px; grid-template-columns: 1fr; gap: 20px; min-height: 0; }
+  .hero { padding: 44px 20px 80px; grid-template-columns: 1fr; gap: 20px; min-height: 0; }
   .hero h1 { font-size: clamp(56px, 15vw, 80px); }
   .hero-lede { font-size: 16px; }
   .hero-actions { gap: 18px; }
@@ -532,8 +463,8 @@ h1 em, h2 em {
   .hero-orbit { width: 90%; height: 90%; }
   .scroll-cue { left: 20px; bottom: 26px; }
   .logos-track img { height: 40px; }
-  .section { padding: 72px 20px; }
-  .section-intro { margin-bottom: 34px; }
+  .section { padding: 52px 20px; }
+  .section-intro { margin-bottom: 28px; }
   .approach-grid, .portal-grid, .episode-grid { grid-template-columns: 1fr; gap: 12px; }
   .approach-card { min-height: 0; padding: 24px; }
   .approach-card h3 { margin-top: 26px; }
@@ -553,14 +484,9 @@ h1 em, h2 em {
   .episode-card { min-height: 0; }
   .newsletter-quote { font-size: 22px; }
   .instagram-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .site-footer { grid-template-columns: 1fr; padding: 28px 20px 90px; }
-  .footer-logo img { height: 40px; }
-  .site-footer nav { justify-content: flex-start; gap: 10px 18px; }
   .contact-shape { right: -120px; top: -200px; }
 }
 @media (max-width: 420px) {
-  .header-cta { padding: 9px 13px; }
-  .logo img { height: 28px; }
   .hero-actions { align-items: flex-start; flex-direction: column; }
   .button { padding: 14px 22px; }
   .hero-visual { min-height: 280px; }
